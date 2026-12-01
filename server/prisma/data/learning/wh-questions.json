@@ -1,38 +1,99 @@
 [
   {
     "label": "What",
-    "meaning": "Used to ask for information about something.",
+    "meaning": "Ask what to know about a thing.",
     "exampleUsage": "What is your name?",
-    "displayOrder": 1
+    "displayOrder": 1,
+    "mainPicture": "❓",
+    "meaningPictures": {
+      "ask": "🙋",
+      "what": "❓",
+      "thing": "📦"
+    },
+    "exampleUsagePictures": {
+      "what": "❓",
+      "name": "📛"
+    }
   },
   {
     "label": "Who",
-    "meaning": "Used to ask about a person.",
+    "meaning": "Ask who to know about a person.",
     "exampleUsage": "Who is your teacher?",
-    "displayOrder": 2
+    "displayOrder": 2,
+    "mainPicture": "🧑❓",
+    "meaningPictures": {
+      "ask": "🙋",
+      "who": "🧑❓",
+      "person": "🧑"
+    },
+    "exampleUsagePictures": {
+      "who": "🧑❓",
+      "teacher": "🧑‍🏫"
+    }
   },
   {
     "label": "Where",
-    "meaning": "Used to ask about a place.",
-    "exampleUsage": "Where do you live?",
-    "displayOrder": 3
+    "meaning": "Ask where to know about a place.",
+    "exampleUsage": "Where is your house?",
+    "displayOrder": 3,
+    "mainPicture": "📍❓",
+    "meaningPictures": {
+      "ask": "🙋",
+      "where": "📍❓",
+      "place": "📍"
+    },
+    "exampleUsagePictures": {
+      "where": "📍❓",
+      "house": "🏠"
+    }
   },
   {
     "label": "When",
-    "meaning": "Used to ask about time.",
-    "exampleUsage": "When is the assessment?",
-    "displayOrder": 4
+    "meaning": "Ask when to know about a time or a day.",
+    "exampleUsage": "When is your birthday?",
+    "displayOrder": 4,
+    "mainPicture": "🕒❓",
+    "meaningPictures": {
+      "ask": "🙋",
+      "when": "🕒❓",
+      "time": "🕒",
+      "day": "📅"
+    },
+    "exampleUsagePictures": {
+      "when": "🕒❓",
+      "birthday": "🎂"
+    }
   },
   {
     "label": "Why",
-    "meaning": "Used to ask for a reason.",
-    "exampleUsage": "Why are you late?",
-    "displayOrder": 5
+    "meaning": "Ask why to know the reason.",
+    "exampleUsage": "Why are you sad?",
+    "displayOrder": 5,
+    "mainPicture": "🤔❓",
+    "meaningPictures": {
+      "ask": "🙋",
+      "why": "🤔❓",
+      "reason": "💭"
+    },
+    "exampleUsagePictures": {
+      "why": "🤔❓",
+      "sad": "😢"
+    }
   },
   {
     "label": "How",
-    "meaning": "Used to ask about a method or condition.",
-    "exampleUsage": "How are you feeling today?",
-    "displayOrder": 6
+    "meaning": "Ask how to know the way to do something.",
+    "exampleUsage": "How do you go to school?",
+    "displayOrder": 6,
+    "mainPicture": "🛠️❓",
+    "meaningPictures": {
+      "ask": "🙋",
+      "how": "🛠️❓",
+      "way": "👣"
+    },
+    "exampleUsagePictures": {
+      "how": "🛠️❓",
+      "school": "🏫"
+    }
   }
 ]

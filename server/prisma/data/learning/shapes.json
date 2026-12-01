@@ -1,50 +1,131 @@
 [
   {
     "label": "Circle",
-    "meaning": "A round shape with no corners.",
-    "exampleUsage": "Draw a circle on the paper.",
-    "displayOrder": 1
+    "meaning": "A circle is round like a ball.",
+    "exampleUsage": "The coin is a circle.",
+    "displayOrder": 1,
+    "mainPicture": "🔵",
+    "meaningPictures": {
+      "circle": "🔵",
+      "round": "⭕",
+      "ball": "⚽"
+    },
+    "exampleUsagePictures": {
+      "coin": "🪙",
+      "circle": "🔵"
+    }
   },
   {
     "label": "Square",
-    "meaning": "A shape with four equal sides.",
-    "exampleUsage": "The gift box is a square.",
-    "displayOrder": 2
+    "meaning": "A square has 4 sides. All the sides are the same.",
+    "exampleUsage": "The box is a square.",
+    "displayOrder": 2,
+    "mainPicture": "🔲",
+    "meaningPictures": {
+      "4": "4️⃣",
+      "square": "🔲",
+      "same": "🟰"
+    },
+    "exampleUsagePictures": {
+      "box": "📦",
+      "square": "🔲"
+    }
   },
   {
     "label": "Triangle",
-    "meaning": "A shape with three sides.",
-    "exampleUsage": "The rooftop looks like a triangle.",
-    "displayOrder": 3
+    "meaning": "A triangle has 3 sides.",
+    "exampleUsage": "The pizza slice is a triangle.",
+    "displayOrder": 3,
+    "mainPicture": "🔺",
+    "meaningPictures": {
+      "3": "3️⃣",
+      "triangle": "🔺"
+    },
+    "exampleUsagePictures": {
+      "pizza": "🍕",
+      "triangle": "🔺"
+    }
   },
   {
     "label": "Rectangle",
-    "meaning": "A shape with four sides, two long and two short.",
-    "exampleUsage": "The door is shaped like a rectangle.",
-    "displayOrder": 4
+    "meaning": "A rectangle has 4 sides. Two sides are long.",
+    "exampleUsage": "The door is a rectangle.",
+    "displayOrder": 4,
+    "mainPicture": "🚪",
+    "meaningPictures": {
+      "4": "4️⃣",
+      "rectangle": "🚪",
+      "two": "2️⃣",
+      "long": "↔️"
+    },
+    "exampleUsagePictures": {
+      "door": "🚪"
+    }
   },
   {
     "label": "Star",
-    "meaning": "A shape with five or more points.",
-    "exampleUsage": "I drew a star in my notebook.",
-    "displayOrder": 5
+    "meaning": "A star has 5 points. We see stars at night.",
+    "exampleUsage": "My teacher gives me a star.",
+    "displayOrder": 5,
+    "mainPicture": "⭐",
+    "meaningPictures": {
+      "5": "5️⃣",
+      "star": "⭐",
+      "see": "👀",
+      "stars": "✨",
+      "night": "🌙"
+    },
+    "exampleUsagePictures": {
+      "teacher": "🧑‍🏫",
+      "star": "⭐"
+    }
   },
   {
     "label": "Heart",
-    "meaning": "A shape symbolizing love.",
-    "exampleUsage": "She drew a heart on the card.",
-    "displayOrder": 6
+    "meaning": "A heart is a shape for love.",
+    "exampleUsage": "I draw a heart on the card.",
+    "displayOrder": 6,
+    "mainPicture": "❤️",
+    "meaningPictures": {
+      "heart": "❤️",
+      "shape": "🔷",
+      "love": "🥰"
+    },
+    "exampleUsagePictures": {
+      "draw": "🖍️",
+      "heart": "❤️",
+      "card": "💌"
+    }
   },
   {
     "label": "Diamond",
-    "meaning": "A shape with four sides like a rhombus.",
-    "exampleUsage": "The kite is shaped like a diamond.",
-    "displayOrder": 7
+    "meaning": "A diamond has 4 sides. It looks like a kite.",
+    "exampleUsage": "The gem is a diamond.",
+    "displayOrder": 7,
+    "mainPicture": "🔷",
+    "meaningPictures": {
+      "4": "4️⃣",
+      "diamond": "🔷",
+      "kite": "🪁"
+    },
+    "exampleUsagePictures": {
+      "gem": "💎",
+      "diamond": "🔷"
+    }
   },
   {
     "label": "Oval",
-    "meaning": "A rounded shape like a stretched circle.",
-    "exampleUsage": "The mirror is oval-shaped.",
-    "displayOrder": 8
+    "meaning": "An oval looks like an egg.",
+    "exampleUsage": "The mirror is an oval.",
+    "displayOrder": 8,
+    "mainPicture": "🥚",
+    "meaningPictures": {
+      "oval": "🥚",
+      "egg": "🥚"
+    },
+    "exampleUsagePictures": {
+      "mirror": "🪞",
+      "oval": "🥚"
+    }
   }
 ]

@@ -1,74 +1,196 @@
 [
   {
     "label": "January",
-    "meaning": "The first month of the year.",
-    "exampleUsage": "January is the first month of the year.",
-    "displayOrder": 1
+    "meaning": "January is month 1. The new year starts in January.",
+    "exampleUsage": "We see fireworks in January.",
+    "displayOrder": 1,
+    "mainPicture": "1️⃣",
+    "meaningPictures": {
+      "1": "1️⃣",
+      "month": "🗓️",
+      "new": "✨",
+      "year": "🎆"
+    },
+    "exampleUsagePictures": {
+      "see": "👀",
+      "fireworks": "🎆"
+    }
   },
   {
     "label": "February",
-    "meaning": "The second month of the year.",
-    "exampleUsage": "February is the second month of the year.",
-    "displayOrder": 2
+    "meaning": "February is month 2. Hearts Day is in February.",
+    "exampleUsage": "I give a heart card in February.",
+    "displayOrder": 2,
+    "mainPicture": "2️⃣",
+    "meaningPictures": {
+      "2": "2️⃣",
+      "month": "🗓️",
+      "hearts": "❤️"
+    },
+    "exampleUsagePictures": {
+      "give": "🎁",
+      "heart": "❤️",
+      "card": "💌"
+    }
   },
   {
     "label": "March",
-    "meaning": "The third month of the year.",
-    "exampleUsage": "March is the third month of the year.",
-    "displayOrder": 3
+    "meaning": "March is month 3. The days get hot in March.",
+    "exampleUsage": "We drink cold water in March.",
+    "displayOrder": 3,
+    "mainPicture": "3️⃣",
+    "meaningPictures": {
+      "3": "3️⃣",
+      "month": "🗓️",
+      "hot": "🥵"
+    },
+    "exampleUsagePictures": {
+      "drink": "🥤",
+      "cold": "🧊",
+      "water": "💧"
+    }
   },
   {
     "label": "April",
-    "meaning": "The fourth month of the year.",
-    "exampleUsage": "April is the fourth month of the year.",
-    "displayOrder": 4
+    "meaning": "April is month 4. It is summer in April.",
+    "exampleUsage": "We swim at the beach in April.",
+    "displayOrder": 4,
+    "mainPicture": "4️⃣",
+    "meaningPictures": {
+      "4": "4️⃣",
+      "month": "🗓️",
+      "summer": "🏖️"
+    },
+    "exampleUsagePictures": {
+      "swim": "🏊",
+      "beach": "🏖️"
+    }
   },
   {
     "label": "May",
-    "meaning": "The fifth month of the year.",
-    "exampleUsage": "May is the fifth month of the year.",
-    "displayOrder": 5
+    "meaning": "May is month 5. There are many flowers in May.",
+    "exampleUsage": "We pick flowers in May.",
+    "displayOrder": 5,
+    "mainPicture": "5️⃣",
+    "meaningPictures": {
+      "5": "5️⃣",
+      "month": "🗓️",
+      "flowers": "🌸"
+    },
+    "exampleUsagePictures": {
+      "flowers": "💐"
+    }
   },
   {
     "label": "June",
-    "meaning": "The sixth month of the year.",
-    "exampleUsage": "June is the sixth month of the year.",
-    "displayOrder": 6
+    "meaning": "June is month 6. The rain starts in June.",
+    "exampleUsage": "I bring an umbrella in June.",
+    "displayOrder": 6,
+    "mainPicture": "6️⃣",
+    "meaningPictures": {
+      "6": "6️⃣",
+      "month": "🗓️",
+      "rain": "🌧️"
+    },
+    "exampleUsagePictures": {
+      "umbrella": "☂️"
+    }
   },
   {
     "label": "July",
-    "meaning": "The seventh month of the year.",
-    "exampleUsage": "July is the seventh month of the year.",
-    "displayOrder": 7
+    "meaning": "July is month 7. It rains a lot in July.",
+    "exampleUsage": "I wear a raincoat in July.",
+    "displayOrder": 7,
+    "mainPicture": "7️⃣",
+    "meaningPictures": {
+      "7": "7️⃣",
+      "month": "🗓️",
+      "rains": "🌧️"
+    },
+    "exampleUsagePictures": {
+      "raincoat": "🧥"
+    }
   },
   {
     "label": "August",
-    "meaning": "The eighth month of the year.",
-    "exampleUsage": "August is the eighth month of the year.",
-    "displayOrder": 8
+    "meaning": "August is month 8. We go to school in August.",
+    "exampleUsage": "We read books in August.",
+    "displayOrder": 8,
+    "mainPicture": "8️⃣",
+    "meaningPictures": {
+      "8": "8️⃣",
+      "month": "🗓️",
+      "school": "🏫"
+    },
+    "exampleUsagePictures": {
+      "read": "📖",
+      "books": "📚"
+    }
   },
   {
     "label": "September",
-    "meaning": "The ninth month of the year.",
-    "exampleUsage": "September is the ninth month of the year.",
-    "displayOrder": 9
+    "meaning": "September is month 9. Christmas lights go up in September.",
+    "exampleUsage": "We see Christmas lights in September.",
+    "displayOrder": 9,
+    "mainPicture": "9️⃣",
+    "meaningPictures": {
+      "9": "9️⃣",
+      "month": "🗓️",
+      "christmas": "🎄",
+      "lights": "💡"
+    },
+    "exampleUsagePictures": {
+      "see": "👀",
+      "christmas": "🎄",
+      "lights": "💡"
+    }
   },
   {
     "label": "October",
-    "meaning": "The tenth month of the year.",
-    "exampleUsage": "October is the tenth month of the year.",
-    "displayOrder": 10
+    "meaning": "October is month 10. Halloween is in October.",
+    "exampleUsage": "We wear costumes in October.",
+    "displayOrder": 10,
+    "mainPicture": "🔟",
+    "meaningPictures": {
+      "10": "🔟",
+      "month": "🗓️",
+      "halloween": "🎃"
+    },
+    "exampleUsagePictures": {
+      "costumes": "🎃"
+    }
   },
   {
     "label": "November",
-    "meaning": "The eleventh month of the year.",
-    "exampleUsage": "November is the eleventh month of the year.",
-    "displayOrder": 11
+    "meaning": "November is month 11. We light candles for our family.",
+    "exampleUsage": "We visit Lola and Lolo in November.",
+    "displayOrder": 11,
+    "mainPicture": "1️⃣1️⃣",
+    "meaningPictures": {
+      "11": "1️⃣1️⃣",
+      "month": "🗓️",
+      "candles": "🕯️",
+      "family": "👨‍👩‍👧"
+    },
+    "exampleUsagePictures": {
+      "visit": "🚶",
+      "lola": "👵",
+      "lolo": "👴"
+    }
   },
   {
     "label": "December",
-    "meaning": "The twelfth and final month of the year.",
-    "exampleUsage": "December is the last month of the year.",
-    "displayOrder": 12
+    "meaning": "December is month 12. Christmas is in December.",
+    "exampleUsage": "We open gifts in December.",
+    "displayOrder": 12,
+    "mainPicture": "1️⃣2️⃣",
+    "meaningPictures": {
+      "12": "1️⃣2️⃣",
+      "month": "🗓️",
+      "christmas": "🎄"
+    },
+    "exampleUsagePictures": {
+      "gifts": "🎁"
+    }
   }
 ]
