@@ -25,6 +25,15 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+
+
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "HUDYAT API is running!",
+  });
+});
+
 app.use("/api/models", modelsRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/learning", learningRouter);
