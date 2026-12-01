@@ -12,3 +12,5 @@ node_modules
 
 # Local database backups contain user accounts and password hashes
 /backups
+
+dist/
