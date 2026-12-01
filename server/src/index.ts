@@ -12,6 +12,9 @@ const server = app.listen(PORT, () => {
 });
 
 
+
+
+
 // Handle unhandled promise rejections (e.g., database connection errors)
 process.on("unhandledRejection", (err) => {
   console.error("Unhandled Rejection:", err);
