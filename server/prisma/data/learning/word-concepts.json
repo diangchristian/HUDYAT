@@ -1,62 +1,162 @@
 [
   {
     "label": "Yes",
-    "meaning": "An affirmative response.",
-    "exampleUsage": "Yes, I understand the lesson.",
-    "displayOrder": 1
+    "meaning": "Yes means you agree.",
+    "exampleUsage": "Yes, I want an apple.",
+    "displayOrder": 1,
+    "mainPicture": "✅",
+    "meaningPictures": {
+      "yes": "✅",
+      "agree": "👍"
+    },
+    "exampleUsagePictures": {
+      "yes": "✅",
+      "apple": "🍎"
+    }
   },
   {
     "label": "No",
-    "meaning": "A negative response.",
-    "exampleUsage": "No, I don't have a pen.",
-    "displayOrder": 2
+    "meaning": "No means you do not want it.",
+    "exampleUsage": "No, I do not want milk.",
+    "displayOrder": 2,
+    "mainPicture": "❌",
+    "meaningPictures": {
+      "no": "❌"
+    },
+    "exampleUsagePictures": {
+      "no": "❌",
+      "milk": "🥛"
+    }
   },
   {
     "label": "Please",
-    "meaning": "Used to make a polite request.",
-    "exampleUsage": "Please help me with this.",
-    "displayOrder": 3
+    "meaning": "Say please when you ask for something nicely.",
+    "exampleUsage": "Please give me water.",
+    "displayOrder": 3,
+    "mainPicture": "🥺",
+    "meaningPictures": {
+      "please": "🥺",
+      "ask": "🙋",
+      "nicely": "😊"
+    },
+    "exampleUsagePictures": {
+      "please": "🥺",
+      "give": "🤲",
+      "water": "💧"
+    }
   },
   {
     "label": "Sorry",
-    "meaning": "Used to express apology.",
-    "exampleUsage": "Sorry, I was late.",
-    "displayOrder": 4
+    "meaning": "Say sorry when you make a mistake or hurt someone.",
+    "exampleUsage": "Sorry, I am late.",
+    "displayOrder": 4,
+    "mainPicture": "😔",
+    "meaningPictures": {
+      "sorry": "😔",
+      "mistake": "❌",
+      "hurt": "🤕",
+      "someone": "🧑"
+    },
+    "exampleUsagePictures": {
+      "sorry": "😔",
+      "late": "⏰"
+    }
   },
   {
     "label": "Love",
-    "meaning": "A strong feeling of affection.",
+    "meaning": "Love is when you care a lot about someone.",
     "exampleUsage": "I love my family.",
-    "displayOrder": 5
+    "displayOrder": 5,
+    "mainPicture": "❤️",
+    "meaningPictures": {
+      "love": "❤️",
+      "care": "🤗",
+      "someone": "🧑"
+    },
+    "exampleUsagePictures": {
+      "love": "❤️",
+      "family": "👨‍👩‍👧"
+    }
   },
   {
     "label": "Friend",
-    "meaning": "A person you know and like.",
-    "exampleUsage": "She is my best friend.",
-    "displayOrder": 6
+    "meaning": "A friend is someone you like to play with.",
+    "exampleUsage": "Ana is my best friend.",
+    "displayOrder": 6,
+    "mainPicture": "🧑‍🤝‍🧑",
+    "meaningPictures": {
+      "friend": "🧑‍🤝‍🧑",
+      "someone": "🧑",
+      "play": "🤸"
+    },
+    "exampleUsagePictures": {
+      "best": "⭐",
+      "friend": "🧑‍🤝‍🧑"
+    }
   },
   {
     "label": "Family",
-    "meaning": "A group of related people.",
-    "exampleUsage": "My family is very supportive.",
-    "displayOrder": 7
+    "meaning": "A family is the people who live with you and love you.",
+    "exampleUsage": "My family eats together.",
+    "displayOrder": 7,
+    "mainPicture": "👨‍👩‍👧",
+    "meaningPictures": {
+      "family": "👨‍👩‍👧",
+      "people": "🧑‍🤝‍🧑",
+      "live": "🏠",
+      "love": "❤️"
+    },
+    "exampleUsagePictures": {
+      "family": "👨‍👩‍👧",
+      "eats": "🍽️"
+    }
   },
   {
     "label": "Eat",
-    "meaning": "To consume food.",
-    "exampleUsage": "Let's eat lunch together.",
-    "displayOrder": 8
+    "meaning": "Eat means to put food in your mouth.",
+    "exampleUsage": "Let's eat lunch.",
+    "displayOrder": 8,
+    "mainPicture": "😋",
+    "meaningPictures": {
+      "eat": "😋",
+      "food": "🍲",
+      "mouth": "👄"
+    },
+    "exampleUsagePictures": {
+      "eat": "😋",
+      "lunch": "🍱"
+    }
   },
   {
     "label": "Drink",
-    "meaning": "To consume liquid.",
+    "meaning": "Drink means to sip water or milk.",
     "exampleUsage": "I drink water every day.",
-    "displayOrder": 9
+    "displayOrder": 9,
+    "mainPicture": "🥤",
+    "meaningPictures": {
+      "drink": "🥤",
+      "water": "💧",
+      "milk": "🥛"
+    },
+    "exampleUsagePictures": {
+      "drink": "🥤",
+      "water": "💧"
+    }
   },
   {
     "label": "Help",
-    "meaning": "To assist someone.",
-    "exampleUsage": "Can you help me carry this?",
-    "displayOrder": 10
+    "meaning": "Help means you do something good for someone.",
+    "exampleUsage": "Can you help me carry this box?",
+    "displayOrder": 10,
+    "mainPicture": "🤲",
+    "meaningPictures": {
+      "help": "🤲",
+      "good": "👍",
+      "someone": "🧑"
+    },
+    "exampleUsagePictures": {
+      "help": "🤲",
+      "box": "📦"
+    }
   }
 ]

@@ -33,7 +33,14 @@ type GestureData = {
   displayOrder: number;
   referenceImageUrl?: string;
   referenceVideoUrl?: string;
+  mainPicture?: string;
+  meaningPictures?: Record<string, string | undefined>;
+  exampleUsagePictures?: Record<string, string | undefined>;
 };
+
+// Pictures default to {} in the database, so empty counts as not yet filled.
+const isEmpty = (pictures: unknown) =>
+  !pictures || Object.keys(pictures).length === 0;
 
 async function seedCategoryGestures(
   categoryName: string,
@@ -69,6 +76,9 @@ async function seedCategoryGestures(
           existingSign?.referenceImageUrl ?? gesture.referenceImageUrl,
         referenceVideoUrl:
           existingSign?.referenceVideoUrl ?? gesture.referenceVideoUrl,
+        mainPicture: existingSign?.mainPicture ?? gesture.mainPicture,
+        ...(isEmpty(existingSign?.meaningPictures) &&
+          gesture.meaningPictures && { meaningPictures: gesture.meaningPictures }),
       },
 
       create: {
@@ -78,6 +88,8 @@ async function seedCategoryGestures(
         isValidated: false,
         referenceImageUrl: gesture.referenceImageUrl,
         referenceVideoUrl: gesture.referenceVideoUrl,
+        mainPicture: gesture.mainPicture,
+        meaningPictures: gesture.meaningPictures,
       },
     });
 
@@ -101,6 +113,10 @@ async function seedCategoryGestures(
 
       update: {
         exampleUsage: existingLink?.exampleUsage ?? gesture.exampleUsage,
+        ...(isEmpty(existingLink?.exampleUsagePictures) &&
+          gesture.exampleUsagePictures && {
+            exampleUsagePictures: gesture.exampleUsagePictures,
+          }),
         displayOrder: gesture.displayOrder,
       },
 
@@ -108,6 +124,7 @@ async function seedCategoryGestures(
         categoryId: category.id,
         gestureId: fslGesture.id,
         exampleUsage: gesture.exampleUsage,
+        exampleUsagePictures: gesture.exampleUsagePictures,
         displayOrder: gesture.displayOrder,
       },
     });

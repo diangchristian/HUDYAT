@@ -1,62 +1,162 @@
 [
   {
     "label": "Monday",
-    "meaning": "The day of the week that comes after Sunday.",
-    "exampleUsage": "Today is Monday.",
-    "displayOrder": 1
+    "meaning": "Monday is the first school day of the week.",
+    "exampleUsage": "I go to school on Monday.",
+    "displayOrder": 1,
+    "mainPicture": "🎒",
+    "meaningPictures": {
+      "first": "1️⃣",
+      "school": "🏫",
+      "week": "🗓️"
+    },
+    "exampleUsagePictures": {
+      "go": "🚶",
+      "school": "🏫"
+    }
   },
   {
     "label": "Tuesday",
-    "meaning": "The day of the week that comes after Monday.",
-    "exampleUsage": "We have class on Tuesday.",
-    "displayOrder": 2
+    "meaning": "Tuesday is the second school day of the week.",
+    "exampleUsage": "I read a book on Tuesday.",
+    "displayOrder": 2,
+    "mainPicture": "🎒",
+    "meaningPictures": {
+      "second": "2️⃣",
+      "school": "🏫",
+      "week": "🗓️"
+    },
+    "exampleUsagePictures": {
+      "read": "📖",
+      "book": "📕"
+    }
   },
   {
     "label": "Wednesday",
-    "meaning": "The day of the week that comes after Tuesday.",
-    "exampleUsage": "Today is Wednesday.",
-    "displayOrder": 3
+    "meaning": "Wednesday is the third school day of the week.",
+    "exampleUsage": "I draw a picture on Wednesday.",
+    "displayOrder": 3,
+    "mainPicture": "🎒",
+    "meaningPictures": {
+      "third": "3️⃣",
+      "school": "🏫",
+      "week": "🗓️"
+    },
+    "exampleUsagePictures": {
+      "draw": "🖍️",
+      "picture": "🖼️"
+    }
   },
   {
     "label": "Thursday",
-    "meaning": "The day of the week that comes after Wednesday.",
-    "exampleUsage": "We have an activity on Thursday.",
-    "displayOrder": 4
+    "meaning": "Thursday is the fourth school day of the week.",
+    "exampleUsage": "I play with my friends on Thursday.",
+    "displayOrder": 4,
+    "mainPicture": "🎒",
+    "meaningPictures": {
+      "fourth": "4️⃣",
+      "school": "🏫",
+      "week": "🗓️"
+    },
+    "exampleUsagePictures": {
+      "play": "🤸",
+      "friends": "🧑‍🤝‍🧑"
+    }
   },
   {
     "label": "Friday",
-    "meaning": "The day of the week that comes after Thursday.",
-    "exampleUsage": "Friday is the last school day of the week.",
-    "displayOrder": 5
+    "meaning": "Friday is the last school day of the week.",
+    "exampleUsage": "We dance in class on Friday.",
+    "displayOrder": 5,
+    "mainPicture": "🎒",
+    "meaningPictures": {
+      "last": "5️⃣",
+      "school": "🏫",
+      "week": "🗓️"
+    },
+    "exampleUsagePictures": {
+      "dance": "💃",
+      "class": "🏫"
+    }
   },
   {
     "label": "Saturday",
-    "meaning": "The day of the week that comes after Friday.",
-    "exampleUsage": "We stay at home on Saturday.",
-    "displayOrder": 6
+    "meaning": "Saturday is a rest day. There is no school.",
+    "exampleUsage": "I play at home on Saturday.",
+    "displayOrder": 6,
+    "mainPicture": "🏠",
+    "meaningPictures": {
+      "rest": "😴",
+      "no": "❌",
+      "school": "🏫"
+    },
+    "exampleUsagePictures": {
+      "play": "🤸",
+      "home": "🏠"
+    }
   },
   {
     "label": "Sunday",
-    "meaning": "The day of the week that comes after Saturday.",
-    "exampleUsage": "Sunday is the last day of the week.",
-    "displayOrder": 7
+    "meaning": "Sunday is a rest day. It is family day.",
+    "exampleUsage": "We eat with Lola on Sunday.",
+    "displayOrder": 7,
+    "mainPicture": "👨‍👩‍👧",
+    "meaningPictures": {
+      "rest": "😴",
+      "family": "👨‍👩‍👧"
+    },
+    "exampleUsagePictures": {
+      "eat": "🍽️",
+      "lola": "👵"
+    }
   },
   {
     "label": "Today",
-    "meaning": "The current day.",
-    "exampleUsage": "Today is a good day to learn.",
-    "displayOrder": 8
+    "meaning": "Today is this day. It is now.",
+    "exampleUsage": "Today I go to school.",
+    "displayOrder": 8,
+    "mainPicture": "📅",
+    "meaningPictures": {
+      "today": "📅",
+      "now": "👇"
+    },
+    "exampleUsagePictures": {
+      "today": "📅",
+      "school": "🏫"
+    }
   },
   {
     "label": "Yesterday",
-    "meaning": "The day immediately before today.",
-    "exampleUsage": "Yesterday was a busy day.",
-    "displayOrder": 9
+    "meaning": "Yesterday is the day before today.",
+    "exampleUsage": "Yesterday I played ball.",
+    "displayOrder": 9,
+    "mainPicture": "⬅️📅",
+    "meaningPictures": {
+      "yesterday": "⬅️📅",
+      "day": "📅",
+      "before": "⬅️",
+      "today": "📅"
+    },
+    "exampleUsagePictures": {
+      "yesterday": "⬅️📅",
+      "ball": "⚽"
+    }
   },
   {
     "label": "Tomorrow",
-    "meaning": "The day immediately after today.",
-    "exampleUsage": "We will study again tomorrow.",
-    "displayOrder": 10
+    "meaning": "Tomorrow is the day after today.",
+    "exampleUsage": "Tomorrow we go to the park.",
+    "displayOrder": 10,
+    "mainPicture": "📅➡️",
+    "meaningPictures": {
+      "tomorrow": "📅➡️",
+      "day": "📅",
+      "after": "➡️",
+      "today": "📅"
+    },
+    "exampleUsagePictures": {
+      "tomorrow": "📅➡️",
+      "park": "🌳"
+    }
   }
 ]
