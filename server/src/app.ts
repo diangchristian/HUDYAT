@@ -33,3 +33,5 @@ app.use("/api/assessments", assessmentRouter);
 app.use("/api/progress", progressRouter);
 app.use("/api/teacher", teacherRouter);
 app.use("/api/admin", adminRouter);
+
+export default app  
