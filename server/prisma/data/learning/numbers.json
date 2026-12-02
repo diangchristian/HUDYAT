@@ -1,72 +1,173 @@
 [
   {
     "label": "One",
-    "meaning": "The number one.",
+    "meaning": "This is the number one. One is 1.",
     "exampleUsage": "I have one book.",
     "displayOrder": 1,
-    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227943/fsl-pwa/numbers/one.jpg"
+    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227943/fsl-pwa/numbers/one.jpg",
+    "mainPicture": "1️⃣",
+    "meaningPictures": {
+      "1": "1️⃣",
+      "number": "🔢",
+      "one": "1️⃣"
+    },
+    "exampleUsagePictures": {
+      "one": "1️⃣",
+      "book": "📕"
+    }
   },
   {
     "label": "Two",
-    "meaning": "The number two.",
+    "meaning": "This is the number two. Two is 2.",
     "exampleUsage": "I have two pencils.",
     "displayOrder": 2,
-    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227945/fsl-pwa/numbers/two.jpg"
+    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227945/fsl-pwa/numbers/two.jpg",
+    "mainPicture": "2️⃣",
+    "meaningPictures": {
+      "2": "2️⃣",
+      "number": "🔢",
+      "two": "2️⃣"
+    },
+    "exampleUsagePictures": {
+      "two": "2️⃣",
+      "pencils": "✏️✏️"
+    }
   },
   {
     "label": "Three",
-    "meaning": "The number three.",
+    "meaning": "This is the number three. Three is 3.",
     "exampleUsage": "I have three apples.",
     "displayOrder": 3,
-    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227946/fsl-pwa/numbers/three.jpg"
+    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227946/fsl-pwa/numbers/three.jpg",
+    "mainPicture": "3️⃣",
+    "meaningPictures": {
+      "3": "3️⃣",
+      "number": "🔢",
+      "three": "3️⃣"
+    },
+    "exampleUsagePictures": {
+      "three": "3️⃣",
+      "apples": "🍎🍎🍎"
+    }
   },
   {
     "label": "Four",
-    "meaning": "The number four.",
-    "exampleUsage": "There are four chairs.",
+    "meaning": "This is the number four. Four is 4.",
+    "exampleUsage": "I see four chairs.",
     "displayOrder": 4,
-    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227947/fsl-pwa/numbers/four.jpg"
+    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227947/fsl-pwa/numbers/four.jpg",
+    "mainPicture": "4️⃣",
+    "meaningPictures": {
+      "4": "4️⃣",
+      "number": "🔢",
+      "four": "4️⃣"
+    },
+    "exampleUsagePictures": {
+      "four": "4️⃣",
+      "chairs": "🪑🪑🪑🪑"
+    }
   },
   {
     "label": "Five",
-    "meaning": "The number five.",
+    "meaning": "This is the number five. Five is 5.",
     "exampleUsage": "I have five fingers on one hand.",
     "displayOrder": 5,
-    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227948/fsl-pwa/numbers/five.jpg"
+    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227948/fsl-pwa/numbers/five.jpg",
+    "mainPicture": "5️⃣",
+    "meaningPictures": {
+      "5": "5️⃣",
+      "number": "🔢",
+      "five": "5️⃣"
+    },
+    "exampleUsagePictures": {
+      "five": "5️⃣",
+      "fingers": "🖐️",
+      "hand": "✋"
+    }
   },
   {
     "label": "Six",
-    "meaning": "The number six.",
-    "exampleUsage": "There are six students in the group.",
+    "meaning": "This is the number six. Six is 6.",
+    "exampleUsage": "I see six birds.",
     "displayOrder": 6,
-    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227949/fsl-pwa/numbers/six.jpg"
+    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227949/fsl-pwa/numbers/six.jpg",
+    "mainPicture": "6️⃣",
+    "meaningPictures": {
+      "6": "6️⃣",
+      "number": "🔢",
+      "six": "6️⃣"
+    },
+    "exampleUsagePictures": {
+      "six": "6️⃣",
+      "birds": "🐦🐦🐦🐦🐦🐦"
+    }
   },
   {
     "label": "Seven",
-    "meaning": "The number seven.",
-    "exampleUsage": "There are seven days in a week.",
+    "meaning": "This is the number seven. Seven is 7.",
+    "exampleUsage": "I see seven stars.",
     "displayOrder": 7,
-    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227950/fsl-pwa/numbers/seven.jpg"
+    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227950/fsl-pwa/numbers/seven.jpg",
+    "mainPicture": "7️⃣",
+    "meaningPictures": {
+      "7": "7️⃣",
+      "number": "🔢",
+      "seven": "7️⃣"
+    },
+    "exampleUsagePictures": {
+      "seven": "7️⃣",
+      "stars": "⭐⭐⭐⭐⭐⭐⭐"
+    }
   },
   {
     "label": "Eight",
-    "meaning": "The number eight.",
+    "meaning": "This is the number eight. Eight is 8.",
     "exampleUsage": "I have eight crayons.",
     "displayOrder": 8,
-    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227951/fsl-pwa/numbers/eight.jpg"
+    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227951/fsl-pwa/numbers/eight.jpg",
+    "mainPicture": "8️⃣",
+    "meaningPictures": {
+      "8": "8️⃣",
+      "number": "🔢",
+      "eight": "8️⃣"
+    },
+    "exampleUsagePictures": {
+      "eight": "8️⃣",
+      "crayons": "🖍️🖍️🖍️🖍️🖍️🖍️🖍️🖍️"
+    }
   },
   {
     "label": "Nine",
-    "meaning": "The number nine.",
-    "exampleUsage": "There are nine books on the shelf.",
+    "meaning": "This is the number nine. Nine is 9.",
+    "exampleUsage": "I see nine fish.",
     "displayOrder": 9,
-    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227952/fsl-pwa/numbers/nine.jpg"
+    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227952/fsl-pwa/numbers/nine.jpg",
+    "mainPicture": "9️⃣",
+    "meaningPictures": {
+      "9": "9️⃣",
+      "number": "🔢",
+      "nine": "9️⃣"
+    },
+    "exampleUsagePictures": {
+      "nine": "9️⃣",
+      "fish": "🐟🐟🐟🐟🐟🐟🐟🐟🐟"
+    }
   },
   {
     "label": "Ten",
-    "meaning": "The number ten.",
-    "exampleUsage": "I can count to ten.",
+    "meaning": "This is the number ten. Ten is 10.",
+    "exampleUsage": "I have ten fingers.",
     "displayOrder": 10,
-    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227944/fsl-pwa/numbers/ten.jpg"
+    "referenceImageUrl": "https://res.cloudinary.com/ducnmdeii/image/upload/v1789227944/fsl-pwa/numbers/ten.jpg",
+    "mainPicture": "🔟",
+    "meaningPictures": {
+      "10": "🔟",
+      "number": "🔢",
+      "ten": "🔟"
+    },
+    "exampleUsagePictures": {
+      "ten": "🔟",
+      "fingers": "🖐️🖐️"
+    }
   }
 ]

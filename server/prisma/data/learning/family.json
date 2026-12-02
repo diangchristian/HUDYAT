@@ -1,72 +1,175 @@
 [
   {
     "label": "Father",
-    "meaning": "A male parent.",
-    "exampleUsage": "My father cooks breakfast every morning.",
+    "meaning": "Father is your dad. He loves you.",
+    "exampleUsage": "My father cooks food.",
     "displayOrder": 1,
-    "referenceImageUrl": "/references/validation/family/father.gif"
+    "mainPicture": "👨",
+    "meaningPictures": {
+      "father": "👨",
+      "dad": "👨",
+      "loves": "❤️"
+    },
+    "exampleUsagePictures": {
+      "father": "👨",
+      "cooks": "🍳",
+      "food": "🍲"
+    }
   },
   {
     "label": "Mother",
-    "meaning": "A female parent.",
+    "meaning": "Mother is your mom. She loves you.",
     "exampleUsage": "My mother walks me to school.",
     "displayOrder": 2,
-    "referenceImageUrl": "/references/validation/family/mother.gif"
+    "mainPicture": "👩",
+    "meaningPictures": {
+      "mother": "👩",
+      "mom": "👩",
+      "loves": "❤️"
+    },
+    "exampleUsagePictures": {
+      "mother": "👩",
+      "walks": "🚶‍♀️",
+      "school": "🏫"
+    }
   },
   {
     "label": "Son",
-    "meaning": "A male child of a parent.",
-    "exampleUsage": "Their son plays basketball.",
+    "meaning": "A son is the boy child of a mom and dad.",
+    "exampleUsage": "Their son plays ball.",
     "displayOrder": 3,
-    "referenceImageUrl": "/references/validation/family/son.gif"
+    "mainPicture": "👦",
+    "meaningPictures": {
+      "son": "👦",
+      "boy": "👦",
+      "mom": "👩",
+      "dad": "👨"
+    },
+    "exampleUsagePictures": {
+      "son": "👦",
+      "ball": "⚽"
+    }
   },
   {
     "label": "Daughter",
-    "meaning": "A female child of a parent.",
-    "exampleUsage": "Their daughter is in Grade 3.",
+    "meaning": "A daughter is the girl child of a mom and dad.",
+    "exampleUsage": "Their daughter reads a book.",
     "displayOrder": 4,
-    "referenceImageUrl": "/references/validation/family/daughter.gif"
+    "mainPicture": "👧",
+    "meaningPictures": {
+      "daughter": "👧",
+      "girl": "👧",
+      "mom": "👩",
+      "dad": "👨"
+    },
+    "exampleUsagePictures": {
+      "daughter": "👧",
+      "reads": "📖",
+      "book": "📕"
+    }
   },
   {
     "label": "Grandfather",
-    "meaning": "The father of your father or mother.",
-    "exampleUsage": "My grandfather tells us stories.",
+    "meaning": "Grandfather is the dad of your mom or dad. He is your lolo.",
+    "exampleUsage": "My grandfather tells me stories.",
     "displayOrder": 5,
-    "referenceImageUrl": "/references/validation/family/grandfather.gif"
+    "mainPicture": "👴",
+    "meaningPictures": {
+      "grandfather": "👴",
+      "mom": "👩",
+      "dad": "👨",
+      "lolo": "👴"
+    },
+    "exampleUsagePictures": {
+      "grandfather": "👴",
+      "stories": "📖"
+    }
   },
   {
     "label": "Grandmother",
-    "meaning": "The mother of your father or mother.",
-    "exampleUsage": "My grandmother lives with us.",
+    "meaning": "Grandmother is the mom of your mom or dad. She is your lola.",
+    "exampleUsage": "My grandmother cooks rice.",
     "displayOrder": 6,
-    "referenceImageUrl": "/references/validation/family/grandmother.gif"
+    "mainPicture": "👵",
+    "meaningPictures": {
+      "grandmother": "👵",
+      "mom": "👩",
+      "dad": "👨",
+      "lola": "👵"
+    },
+    "exampleUsagePictures": {
+      "grandmother": "👵",
+      "cooks": "🍳",
+      "rice": "🍚"
+    }
   },
   {
     "label": "Uncle",
-    "meaning": "The brother of your father or mother.",
-    "exampleUsage": "My uncle visits us every Sunday.",
+    "meaning": "Uncle is the brother of your mom or dad. He is your tito.",
+    "exampleUsage": "My uncle visits us on Sunday.",
     "displayOrder": 7,
-    "referenceImageUrl": "/references/validation/family/uncle.gif"
+    "mainPicture": "🧔",
+    "meaningPictures": {
+      "uncle": "🧔",
+      "mom": "👩",
+      "dad": "👨",
+      "tito": "🧔"
+    },
+    "exampleUsagePictures": {
+      "uncle": "🧔",
+      "visits": "🏠",
+      "sunday": "📅"
+    }
   },
   {
     "label": "Auntie",
-    "meaning": "The sister of your father or mother.",
-    "exampleUsage": "My auntie gave me a gift.",
+    "meaning": "Auntie is the sister of your mom or dad. She is your tita.",
+    "exampleUsage": "My auntie gives me a gift.",
     "displayOrder": 8,
-    "referenceImageUrl": "/references/validation/family/auntie.gif"
+    "mainPicture": "👩‍🦰",
+    "meaningPictures": {
+      "auntie": "👩‍🦰",
+      "mom": "👩",
+      "dad": "👨",
+      "tita": "👩‍🦰"
+    },
+    "exampleUsagePictures": {
+      "auntie": "👩‍🦰",
+      "gift": "🎁"
+    }
   },
   {
     "label": "Cousin",
-    "meaning": "The child of your uncle or auntie.",
-    "exampleUsage": "My cousin and I play together.",
+    "meaning": "A cousin is the child of your uncle or auntie. A cousin is your pinsan.",
+    "exampleUsage": "My cousin and I play.",
     "displayOrder": 9,
-    "referenceImageUrl": "/references/validation/family/cousin.gif"
+    "mainPicture": "🧒",
+    "meaningPictures": {
+      "cousin": "🧒",
+      "child": "🧒",
+      "uncle": "🧔",
+      "auntie": "👩‍🦰",
+      "pinsan": "🧒"
+    },
+    "exampleUsagePictures": {
+      "cousin": "🧒",
+      "play": "🤸"
+    }
   },
   {
     "label": "Parents",
-    "meaning": "Your father and mother together.",
-    "exampleUsage": "My parents come to my school program.",
+    "meaning": "Parents are your mom and dad together.",
+    "exampleUsage": "My parents come to my school.",
     "displayOrder": 10,
-    "referenceImageUrl": "/references/validation/family/parents.gif"
+    "mainPicture": "👫",
+    "meaningPictures": {
+      "parents": "👫",
+      "mom": "👩",
+      "dad": "👨"
+    },
+    "exampleUsagePictures": {
+      "parents": "👫",
+      "school": "🏫"
+    }
   }
 ]

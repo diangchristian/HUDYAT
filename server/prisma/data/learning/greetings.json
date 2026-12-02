@@ -1,72 +1,169 @@
 [
   {
     "label": "Good Morning",
-    "meaning": "A greeting used when meeting someone in the morning.",
-    "exampleUsage": "Good morning! How are you?",
+    "meaning": "Say good morning when you meet someone in the morning.",
+    "exampleUsage": "Good morning, teacher!",
     "displayOrder": 1,
-    "referenceImageUrl": "/references/validation/greetings/goodmorning.gif"
+    "mainPicture": "🌅",
+    "meaningPictures": {
+      "good morning": "🌅",
+      "meet": "🤝",
+      "someone": "🧑",
+      "morning": "☀️"
+    },
+    "exampleUsagePictures": {
+      "good morning": "🌅",
+      "teacher": "🧑‍🏫"
+    }
   },
   {
     "label": "Good Afternoon",
-    "meaning": "A greeting used when meeting someone in the afternoon.",
-    "exampleUsage": "Good afternoon! How was your day?",
+    "meaning": "Say good afternoon when you meet someone after lunch.",
+    "exampleUsage": "Good afternoon, Mom!",
     "displayOrder": 2,
-    "referenceImageUrl": "/references/validation/greetings/goodafternoon.gif"
+    "mainPicture": "🌤️",
+    "meaningPictures": {
+      "good afternoon": "🌤️",
+      "meet": "🤝",
+      "someone": "🧑",
+      "lunch": "🍱"
+    },
+    "exampleUsagePictures": {
+      "good afternoon": "🌤️",
+      "mom": "👩"
+    }
   },
   {
     "label": "Good Evening",
-    "meaning": "A greeting used when meeting someone in the evening.",
-    "exampleUsage": "Good evening! Welcome.",
+    "meaning": "Say good evening when you meet someone at night.",
+    "exampleUsage": "Good evening, Dad!",
     "displayOrder": 3,
-    "referenceImageUrl": "/references/validation/greetings/goodevening.gif"
+    "mainPicture": "🌆",
+    "meaningPictures": {
+      "good evening": "🌆",
+      "meet": "🤝",
+      "someone": "🧑",
+      "night": "🌙"
+    },
+    "exampleUsagePictures": {
+      "good evening": "🌆",
+      "dad": "👨"
+    }
   },
   {
     "label": "Hello",
-    "meaning": "A common greeting used when meeting or addressing someone.",
-    "exampleUsage": "Hello! Nice to meet you.",
+    "meaning": "Say hello when you see someone.",
+    "exampleUsage": "Hello, friend!",
     "displayOrder": 4,
-    "referenceImageUrl": "/references/validation/greetings/hello.gif"
+    "mainPicture": "👋",
+    "meaningPictures": {
+      "hello": "👋",
+      "see": "👀",
+      "someone": "🧑"
+    },
+    "exampleUsagePictures": {
+      "hello": "👋",
+      "friend": "🧑‍🤝‍🧑"
+    }
   },
   {
     "label": "How are you",
-    "meaning": "An expression used to ask about someone's condition or well-being.",
+    "meaning": "Ask how are you to know how a friend feels.",
     "exampleUsage": "Hello! How are you?",
     "displayOrder": 5,
-    "referenceImageUrl": "/references/validation/greetings/howareyou.gif"
+    "mainPicture": "🙂❓",
+    "meaningPictures": {
+      "ask": "🙋",
+      "how are you": "🙂❓",
+      "friend": "🧑‍🤝‍🧑",
+      "feels": "😊"
+    },
+    "exampleUsagePictures": {
+      "hello": "👋",
+      "how are you": "🙂❓"
+    }
   },
   {
     "label": "I'm fine",
-    "meaning": "An expression used to say that you are doing well.",
+    "meaning": "Say I'm fine when you feel good.",
     "exampleUsage": "I'm fine, thank you.",
     "displayOrder": 6,
-    "referenceImageUrl": "/references/validation/greetings/imfine.gif"
+    "mainPicture": "🙂",
+    "meaningPictures": {
+      "i'm fine": "🙂",
+      "feel": "😊",
+      "good": "👍"
+    },
+    "exampleUsagePictures": {
+      "i'm fine": "🙂",
+      "thank": "🙏"
+    }
   },
   {
     "label": "Nice to meet you",
-    "meaning": "An expression used when meeting someone for the first time.",
-    "exampleUsage": "Nice to meet you. I am happy to meet you.",
+    "meaning": "Say nice to meet you when you meet a new friend.",
+    "exampleUsage": "Hi, I am Ana. Nice to meet you!",
     "displayOrder": 7,
-    "referenceImageUrl": "/references/validation/greetings/nicetomeetyou.gif"
+    "mainPicture": "🤝",
+    "meaningPictures": {
+      "nice to meet you": "🤝",
+      "meet": "🤝",
+      "new": "✨",
+      "friend": "🧑‍🤝‍🧑"
+    },
+    "exampleUsagePictures": {
+      "hi": "👋",
+      "nice to meet you": "🤝"
+    }
   },
   {
     "label": "Thank you",
-    "meaning": "An expression used to show appreciation or gratitude.",
-    "exampleUsage": "Thank you for helping me.",
+    "meaning": "Say thank you when someone helps you or gives you something.",
+    "exampleUsage": "Thank you for the gift!",
     "displayOrder": 8,
-    "referenceImageUrl": "/references/validation/greetings/thankyou.gif"
+    "mainPicture": "🙏",
+    "meaningPictures": {
+      "thank you": "🙏",
+      "someone": "🧑",
+      "helps": "🤲",
+      "gives": "🎁"
+    },
+    "exampleUsagePictures": {
+      "thank you": "🙏",
+      "gift": "🎁"
+    }
   },
   {
     "label": "You're welcome",
-    "meaning": "An expression used in response to someone who has thanked you.",
+    "meaning": "Say you're welcome after someone thanks you.",
     "exampleUsage": "Thank you! You're welcome.",
     "displayOrder": 9,
-    "referenceImageUrl": "/references/validation/greetings/yourewelcome.gif"
+    "mainPicture": "🤗",
+    "meaningPictures": {
+      "you're welcome": "🤗",
+      "someone": "🧑",
+      "thanks": "🙏"
+    },
+    "exampleUsagePictures": {
+      "thank": "🙏",
+      "you're welcome": "🤗"
+    }
   },
   {
     "label": "See you tomorrow",
-    "meaning": "An expression used when saying goodbye to someone you expect to see the next day.",
-    "exampleUsage": "Goodbye! See you tomorrow.",
+    "meaning": "Say see you tomorrow when you go home after school.",
+    "exampleUsage": "Bye, friend! See you tomorrow.",
     "displayOrder": 10,
-    "referenceImageUrl": "/references/validation/greetings/seeyoutomorrow.gif"
+    "mainPicture": "👋📅",
+    "meaningPictures": {
+      "see you tomorrow": "👋📅",
+      "home": "🏠",
+      "school": "🏫"
+    },
+    "exampleUsagePictures": {
+      "bye": "👋",
+      "friend": "🧑‍🤝‍🧑",
+      "see you tomorrow": "👋📅"
+    }
   }
 ]
