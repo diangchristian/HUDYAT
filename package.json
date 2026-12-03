@@ -1,0 +1,21 @@
+{
+  "name": "fsl-pwa",
+  "version": "1.0.0",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+     "dev": "concurrently -k -n server,client -c cyan,green \"npm run dev --prefix ./server\" \"npm run dev --prefix ./client\""
+  },
+  "author": "",
+  "license": "ISC",
+  "description": "",
+  "dependencies": {
+    "concurrently": "^10.1.0"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.15"
+  }
+}
