@@ -1,18 +1,32 @@
 import { Router } from "express";
 import express from "express";
 import path from "node:path";
+import { existsSync } from "node:fs";
 import { readFile } from "node:fs/promises";
+import { fileURLToPath } from "node:url";
 import { prisma } from "../config/db.js";
 import { FILE_MODEL_CATEGORIES, fileModelId } from "../config/file-models.js";
 
 const router = Router();
+
+function resolveModelAssetsDir() {
+  const candidates = [
+    path.resolve(fileURLToPath(new URL("../../model-assets", import.meta.url))),
+    path.resolve(process.cwd(), "model-assets"),
+    path.resolve(process.cwd(), "server/model-assets"),
+  ];
+
+  return candidates.find((candidate) => existsSync(candidate)) ?? candidates[0]!;
+}
+
+const modelAssetsDir = resolveModelAssetsDir();
+const modelCatalogPath = path.join(modelAssetsDir, "catalog.json");
+
 // These categories use the release in model-assets/catalog.json (the HUDYAT Trainer models), not the one in the database.
 async function fileRelease(name: string) {
   const id = fileModelId(name);
   if (!FILE_MODEL_CATEGORIES.includes(id)) return null;
-  const catalog = JSON.parse(
-    await readFile(path.resolve("model-assets/catalog.json"), "utf8"),
-  );
+  const catalog = JSON.parse(await readFile(modelCatalogPath, "utf8"));
   const entry = catalog.categories.find(
     (e: { id: string; available: boolean }) => e.id === id && e.available,
   );
@@ -26,7 +40,7 @@ async function fileRelease(name: string) {
 // Public inference artifacts contain model parameters only, never camera recordings.
 router.use(
   "/files",
-  express.static(path.resolve("model-assets"), {
+  express.static(modelAssetsDir, {
     immutable: true,
     maxAge: "1y",
     dotfiles: "deny",
@@ -41,6 +55,7 @@ router.get("/:category", async (req, res) => {
 
     console.log("[Models] Request:", { key, name });
     console.log("[Models] Working directory:", process.cwd());
+    console.log("[Models] Asset directory:", modelAssetsDir);
 
     console.log("[Models] Querying database...");
     const category = await prisma.category.findFirst({
