@@ -28,7 +28,7 @@ export default function PracticePage() {
         </p>
       </header>
 
-      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
+      <div data-tour="practice-lessons" className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-3">
         {CATEGORIES.map((category) => (
           <button
             key={category.title}

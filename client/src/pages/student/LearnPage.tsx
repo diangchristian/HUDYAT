@@ -192,7 +192,7 @@ export default function LearnPage() {
       {!isLoading &&
         !error &&
         learningAreas.length > 0 && (
-          <div className="mt-10">
+          <div className="mt-10" data-tour="learn-lessons">
             {learningAreas.map((area) => (
               <section
                 key={area.id}

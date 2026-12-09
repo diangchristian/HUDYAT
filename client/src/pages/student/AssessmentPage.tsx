@@ -101,7 +101,7 @@ function QuizzesPage({ areas, loading, error }: { areas: QuizArea[]; loading: bo
       )}
 
       {!loading && !error && areas.length > 0 && (
-        <div className="mt-10">
+        <div className="mt-10" data-tour="quiz-list">
           {areas.map((area) => (
             <section key={area.id} aria-labelledby={`quiz-area-${area.id}`} className="mb-12 last:mb-0">
               <h2 id={`quiz-area-${area.id}`} className="mb-4 text-lg font-bold text-foreground sm:text-xl">

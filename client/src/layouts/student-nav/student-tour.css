@@ -1,0 +1,12 @@
+/* Student tour motion; all of it stops for reduced motion. */
+@keyframes tour-glow { 0% { box-shadow: 0 0 0 0 #FFC145cc } 100% { box-shadow: 0 0 0 18px #FFC14500 } }
+@keyframes tour-tap { 0% { transform: scale(.4); opacity: 1 } 100% { transform: scale(1.4); opacity: 0 } }
+@keyframes tour-press { 0%,100% { transform: translate(0,0) } 45% { transform: translate(-3px,-3px) scale(.9) } }
+@keyframes tour-pop { from { opacity: 0; scale: .85 } to { opacity: 1; scale: 1 } }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tour-glow { animation: tour-glow 1.8s ease-out infinite }
+  .tour-tap { animation: tour-tap 1.2s ease-out infinite }
+  .tour-press { animation: tour-press 1.2s ease-in-out infinite }
+  .tour-pop { animation: tour-pop .35s cubic-bezier(.34,1.56,.64,1) both }
+}
