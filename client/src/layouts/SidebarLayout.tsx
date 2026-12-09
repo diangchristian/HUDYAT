@@ -1,9 +1,11 @@
 import { useState, type KeyboardEvent, type ReactNode } from "react";
-import { Outlet, NavLink, useNavigate } from "react-router";
+import { Outlet, NavLink, useNavigate, useSearchParams } from "react-router";
 
 import { useLogout } from "@/hooks/use-logout";
 import CartoonNavIcon from "./student-nav/cartoon-nav-icon";
 import "./student-nav/student-nav.css";
+import PrototypeSwitcher from "@/components/prototype/prototype-switcher";
+import { TOUR_VARIANTS, TourPrototype, isTourVariant } from "./student-nav/tour-prototype";
 
 export type SidebarNavItem = {
   name: string;
@@ -29,6 +31,11 @@ export default function SidebarLayout({
   const navigate = useNavigate();
   const logout = useLogout(loginPath);
   const [showPopover, setShowPopover] = useState(false);
+  // PROTOTYPE: remember the tour variant, since nav links drop ?variant= from the URL.
+  const [searchParams] = useSearchParams();
+  const urlVariant = searchParams.get("variant");
+  const [tourVariant, setTourVariant] = useState<string | null>(null);
+  if (isTourVariant(urlVariant) && urlVariant !== tourVariant) setTourVariant(urlVariant);
 
   const handleLogout = () => {
     setShowPopover(false);
@@ -152,6 +159,13 @@ export default function SidebarLayout({
           </li>
         </ul>
       </nav>
+
+      {tourVariant && !import.meta.env.PROD && (
+        <>
+          <TourPrototype variant={tourVariant} />
+          <PrototypeSwitcher variants={TOUR_VARIANTS} current={tourVariant} />
+        </>
+      )}
     </div>
   );
 }
