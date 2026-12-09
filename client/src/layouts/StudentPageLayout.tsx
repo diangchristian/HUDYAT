@@ -7,8 +7,8 @@ const navItems: SidebarNavItem[] = [
   { name: "Home", path: "/student/home" },
   { name: "Learn", path: "/student/learn" },
   { name: "Practice", path: "/student/practice" },
-  { name: "Assessment", path: "/student/assessment" },
-  { name: "My Progress", path: "/student/progress" },
+  { name: "Assessment", shortName: "Quiz", path: "/student/assessment" },
+  { name: "My Progress", shortName: "Progress", path: "/student/progress" },
 ];
 
 const StudentPageLayout = () => {

@@ -8,6 +8,8 @@ import "./student-nav/student-nav.css";
 export type SidebarNavItem = {
   name: string;
   path: string;
+  /** Shorter label for the crowded phone bottom nav. */
+  shortName?: string;
 };
 
 type SidebarLayoutProps = {
@@ -111,12 +113,12 @@ export default function SidebarLayout({
         </nav>
       </aside>
 
-      <main className="student-nav-content mx-auto max-w-6xl flex-1 overflow-y-auto">
+      <main className="student-nav-content mx-auto w-full max-w-6xl flex-1 overflow-y-auto">
         <div className="p-4 sm:p-6 lg:p-8"><Outlet /></div>
       </main>
 
       <nav className="student-nav-bottom fixed inset-x-0 bottom-0 border-t-2 lg:hidden" aria-label="Student navigation">
-        <ul className="flex items-center justify-around">
+        <ul className="flex items-center justify-around gap-0.5 px-1 pt-1">
           {navItems.map((item) => (
             <li key={item.path} className="flex-1">
               <NavLink
@@ -127,7 +129,7 @@ export default function SidebarLayout({
                 className={({ isActive }) => `student-nav-link${isActive ? " student-nav-active" : ""}`}
               >
                 <span className="student-nav-icon"><CartoonNavIcon name={item.name} /></span>
-                <span className="student-nav-label student-nav-mobile-label">{item.name}</span>
+                <span className="student-nav-label student-nav-mobile-label">{item.shortName ?? item.name}</span>
               </NavLink>
             </li>
           ))}

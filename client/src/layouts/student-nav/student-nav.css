@@ -17,7 +17,8 @@
 .student-nav .student-nav-menu button:focus-visible { outline: 3px solid #bd881c; outline-offset: -4px; }
 .student-nav .student-nav-bottom { z-index: 40; padding-bottom: env(safe-area-inset-bottom); border: 2px solid #ecdfc6; border-radius: 1.5rem 1.5rem 0 0; background: #fffdf7; box-shadow: 0 -4px 20px #6d553312; }
 .student-nav .student-nav-bottom .student-nav-link { display: flex; min-width: 0; min-height: 4.75rem; align-items: center; justify-content: center; flex-direction: column; gap: .1rem; padding: .4rem .1rem; border-radius: 1rem; }
-.student-nav .student-nav-mobile-label { max-width: 100%; padding: 0 .1rem; overflow: hidden; font-size: .6rem; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
+.student-nav .student-nav-bottom .student-nav-icon { width: 2.5rem; height: 2.5rem; }
+.student-nav .student-nav-mobile-label { max-width: 100%; padding: 0 .1rem; overflow: hidden; font-size: .65rem; font-weight: 900; text-overflow: ellipsis; white-space: nowrap; }
 .student-nav .student-nav-bottom .student-nav-active::after { top: .4rem; right: .3rem; width: .3rem; height: .3rem; }
 .student-nav .student-nav-bottom .student-nav-menu { right: .2rem; bottom: calc(100% + .75rem); }
 .student-nav[data-nav-menu-open] .student-nav-bottom { z-index: 60; }
