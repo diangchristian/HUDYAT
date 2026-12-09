@@ -196,8 +196,8 @@ function PracticeSession({ title, prompts }: { title: string; prompts: LessonPro
                   <HowCard key={prompt.label} prompt={prompt} fill />
                 </div>
               </div>
-              <div className="rounded-3xl border-4 border-[#E11D48] bg-white p-1.5 shadow-[0_6px_0_#0000001a] max-md:min-h-0 sm:p-2.5">
-                {/* bare: the red card is the only frame, no second frame inside it. */}
+              <div className="rounded-3xl border-4 border-[#7C3AED] bg-white p-1.5 shadow-[0_6px_0_#0000001a] max-md:min-h-0 sm:p-2.5">
+                {/* bare: the Try-coloured card is the only frame, no second frame inside it. */}
                 <PracticeCamera category={categorySlug(title)} targetLabel={prompt.modelClass} onCorrect={correct} fillOnPhone bare />
               </div>
             </div>

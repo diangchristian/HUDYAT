@@ -204,7 +204,7 @@ function RingTimer({ test, title }: { test: Test; title: string }) {
           </p>
         )}
       </div>
-      <div className="min-h-0 rounded-3xl border-4 border-[#E11D48] bg-white p-1.5 shadow-[0_6px_0_#0000001a] max-md:flex-1 sm:p-2">
+      <div className="min-h-0 rounded-3xl border-4 border-[#7C3AED] bg-white p-1.5 shadow-[0_6px_0_#0000001a] max-md:flex-1 sm:p-2">
         <PracticeCamera category={categorySlug(title)} targetLabel={prompt.modelClass} onCorrect={test.correct} onWrong={test.wrong} onRunningChange={test.setCameraOn} fillOnPhone quietWrong />
       </div>
     </>
