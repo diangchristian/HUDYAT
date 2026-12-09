@@ -33,7 +33,9 @@ teachers author assessments and monitor learner progress.
   Model-fixture checks run separately via `npm run test:models`.
 
 ### Server (`cd server`)
-- `npm run dev` — `tsx watch src/index.ts` (default port 5001, or `PORT` env var)
+- `npm run dev` — `node --watch --import tsx src/index.ts` (default port 5001, or `PORT`
+  env var). Not `tsx watch`: it hangs on Windows when stdin is a pipe (the root
+  `concurrently` script).
 - `npm run build` — `tsc` to `dist/`
 - `npm start` — run built `dist/index.js`
 - `npm test` — `node:test` suites in `tests/*.test.ts` that send real HTTP requests

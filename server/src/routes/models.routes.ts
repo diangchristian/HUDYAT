@@ -16,7 +16,9 @@ function resolveModelAssetsDir() {
     path.resolve(process.cwd(), "server/model-assets"),
   ];
 
-  return candidates.find((candidate) => existsSync(candidate)) ?? candidates[0]!;
+  return (
+    candidates.find((candidate) => existsSync(candidate)) ?? candidates[0]!
+  );
 }
 
 const modelAssetsDir = resolveModelAssetsDir();
@@ -47,7 +49,6 @@ router.use(
   }),
 );
 
-
 router.get("/:category", async (req, res) => {
   try {
     const key = String(req.params.category);
@@ -61,10 +62,7 @@ router.get("/:category", async (req, res) => {
     const category = await prisma.category.findFirst({
       where: {
         isActive: true,
-        OR: [
-          { id: key },
-          { name: { equals: name, mode: "insensitive" } },
-        ],
+        OR: [{ id: key }, { name: { equals: name, mode: "insensitive" } }],
       },
       select: { id: true, name: true, modelRelease: true },
     });
@@ -94,7 +92,6 @@ router.get("/:category", async (req, res) => {
   }
 });
 
-
 // router.get("/:category", async (req, res) => {
 //   try {
 //     const key = String(req.params.category);
@@ -105,7 +102,6 @@ router.get("/:category", async (req, res) => {
 
 //     console.log("[Models] Querying database...");
 
-
 //     const category = await prisma.category.findFirst({
 //       where: {
 //         isActive: true,
@@ -113,7 +109,7 @@ router.get("/:category", async (req, res) => {
 //       },
 //       select: { id: true, name: true, modelRelease: true },
 //     });
-    
+
 //     console.log("[Models] Database result:", category?.name ?? "Not found");
 
 //     const release = category
