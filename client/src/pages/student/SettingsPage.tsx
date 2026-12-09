@@ -8,6 +8,7 @@ import PasswordSettingsCard from "@/components/common/password-settings-card";
 
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { useUpdateProfile } from "@/hooks/use-update-profile";
+import { ReplayTourButton } from "@/layouts/student-nav/student-tour";
 
 function ProfileSection() {
   const { data: user } = useCurrentUser();
@@ -55,7 +56,7 @@ function ProfileSection() {
       <div className="space-y-2">
         <p className="text-sm font-semibold text-foreground">Avatar</p>
 
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-3" data-tour="settings-avatar">
           {AVATARS.map((avatar) => {
             const isSelected = avatarKey === avatar.key;
 
@@ -132,6 +133,13 @@ export default function SettingsPage() {
 
       <div className="mt-8 space-y-6">
         <ProfileSection />
+        <Card className="flex flex-wrap items-center justify-between gap-4 p-6">
+          <div>
+            <h2 className="text-lg font-bold text-foreground">App tour</h2>
+            <p className="text-sm text-muted-foreground">See what every page does.</p>
+          </div>
+          <ReplayTourButton />
+        </Card>
         <PasswordSettingsCard />
       </div>
 

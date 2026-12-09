@@ -66,7 +66,7 @@ function TodayCard({ lesson }: { lesson: Lesson }) {
   const color = colorOf(lesson.name);
   const action = isStarted(lesson) ? "CONTINUE" : "START";
   return (
-    <article className="home-enter relative flex flex-col overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-[0_8px_0_#0000001a,inset_0_-5px_0_#0000000a] md:flex-row">
+    <article data-tour="home-today" className="home-enter relative flex flex-col overflow-hidden rounded-[2rem] border-4 border-white bg-white shadow-[0_8px_0_#0000001a,inset_0_-5px_0_#0000000a] md:flex-row">
       {/* Fills the card so a tap anywhere starts the lesson; the character sits above it. */}
       <button
         type="button"
@@ -94,7 +94,7 @@ function TodayCard({ lesson }: { lesson: Lesson }) {
 function ModeTiles({ quizzesReady }: { quizzesReady: number }) {
   const navigate = useNavigate();
   return (
-    <nav aria-label="Modes" className="grid grid-cols-3 gap-3 sm:gap-4">
+    <nav aria-label="Modes" data-tour="home-modes" className="grid grid-cols-3 gap-3 sm:gap-4">
       {MODES.map((mode) => {
         const badge = mode.key === "quiz" ? quizzesReady : 0;
         return (
@@ -124,7 +124,7 @@ function StickerAlbum({ lessons }: { lessons: Lesson[] }) {
   const earned = lessons.filter((lesson) => lesson.learningStatus === "completed").length;
   const slot = "relative flex aspect-square w-full max-w-24 items-center justify-center justify-self-center rounded-3xl border-4";
   return (
-    <section aria-labelledby="sticker-heading" className="rounded-[2rem] bg-white p-4 shadow-[0_5px_0_#0000001a] sm:p-5">
+    <section aria-labelledby="sticker-heading" data-tour="home-stickers" className="rounded-[2rem] bg-white p-4 shadow-[0_5px_0_#0000001a] sm:p-5">
       <div className="flex items-center justify-between gap-3">
         <h2 id="sticker-heading" className="text-2xl font-black text-[#3C3C3C]">My stickers</h2>
         <p className="flex items-center gap-1.5 rounded-full bg-[#FFEFC2] px-3 py-1 text-lg font-black text-[#3C3C3C]">

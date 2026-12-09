@@ -1,6 +1,7 @@
 import SidebarLayout, { type SidebarNavItem } from "./SidebarLayout";
 import { useCurrentUser } from "@/hooks/use-current-user";
 import { getAvatarEmoji } from "@/components/common/avatars.constants";
+import { StudentTour } from "./student-nav/student-tour";
 
 const navItems: SidebarNavItem[] = [
   { name: "Home", path: "/student/home" },
@@ -14,13 +15,16 @@ const StudentPageLayout = () => {
   const { data: user } = useCurrentUser();
 
   return (
-    <SidebarLayout
-      navItems={navItems}
-      settingsPath="/student/settings"
-      loginPath="/login"
-      avatar={getAvatarEmoji(user?.avatarKey)}
-      subtitle="FSL Learning Support"
-    />
+    <>
+      <SidebarLayout
+        navItems={navItems}
+        settingsPath="/student/settings"
+        loginPath="/login"
+        avatar={getAvatarEmoji(user?.avatarKey)}
+        subtitle="FSL Learning Support"
+      />
+      <StudentTour />
+    </>
   );
 };
 

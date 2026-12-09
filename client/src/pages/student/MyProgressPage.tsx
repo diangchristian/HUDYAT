@@ -47,7 +47,7 @@ export default function MyProgressPage() {
       )}
 
       {!isLoading && !error && progress && (
-        <div className="mt-10">
+        <div className="mt-10" data-tour="progress-list">
           <ProgressSummary summary={progress.summary} />
 
           {progress.summary.totalCategories === 0 ? (

@@ -7,7 +7,7 @@
  * Every move saves the lesson checkpoint, as before.
  */
 import { useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from "react";
-import { ArrowLeft, ArrowRight, Camera, Check, ChevronLeft, ChevronRight, Hand, House, Lightbulb, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, ChevronLeft, ChevronRight, House } from "lucide-react";
 import { useNavigate, useSearchParams } from "react-router";
 
 import type { LessonStep } from "@/api/learning-api";
@@ -26,6 +26,7 @@ import StepCard from "./step-cards";
 // PROTOTYPE, delete me: ?variant=when-* compares When to Use designs (dev only).
 import PrototypeSwitcher from "@/components/prototype/prototype-switcher";
 import { isWhenVariant, videoFrameUrl, WHEN_VARIANTS } from "./when-to-use-prototype";
+import { STEPS, STEP_META } from "./step-meta";
 import "./learn-session.css";
 
 export type LessonPrompt = PracticePrompt & {
@@ -36,16 +37,6 @@ export type LessonPrompt = PracticePrompt & {
   meaningPictures?: Pictures;
   whenToUsePictures?: Pictures;
 };
-
-const STEPS: LessonStep[] = ["meaning", "context", "how", "try"];
-
-// Each step keeps one colour and icon everywhere, so children recognise it without reading.
-const STEP_META = {
-  meaning: { label: "Meaning", icon: Lightbulb, solid: "bg-amber-400 text-gray-900", ring: "#FBBF24", question: ["What is the meaning of", "?"] },
-  context: { label: "When to Use", icon: MessageCircle, solid: "bg-sky-600 text-white", ring: "#0284C7", question: ["When do we use", "?"] },
-  how: { label: "How to Sign", icon: Hand, solid: "bg-emerald-600 text-white", ring: "#059669", question: ["How do we sign", "?"] },
-  try: { label: "Try", icon: Camera, solid: "bg-rose-600 text-white", ring: "#E11D48", question: ["Now you try", "!"] },
-} satisfies Record<LessonStep, { label: string; icon: typeof Hand; solid: string; ring: string; question: [string, string] }>;
 
 // The character reads along on text steps and stays still for the video and camera.
 const MOOD: Record<LessonStep, "talk" | "watch"> = { meaning: "talk", context: "talk", how: "watch", try: "watch" };
