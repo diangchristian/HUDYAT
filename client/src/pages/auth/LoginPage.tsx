@@ -22,14 +22,12 @@ const LoginPage = () => {
       onLogin={handleLogin}
       footer={
         <p className="text-center text-sm font-bold text-gray-600">
-          No account yet? Ask your teacher for your username and password.
-          <br />
-          Are you a teacher?{" "}
+          No account yet?{" "}
           <Link
-            to="/teacher/login"
-            className="font-bold text-foreground underline underline-offset-4"
+            to="/signup"
+            className="text-foreground underline underline-offset-4"
           >
-            Log in here
+            Create one
           </Link>
         </p>
       }

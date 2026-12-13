@@ -7,6 +7,8 @@
   .hp-swing { animation: hp-swing 4s ease-in-out infinite }
   .hp-marquee { animation: hp-marquee 40s linear infinite }
   .hp-marquee:hover { animation-play-state: paused }
+  /* The nav's #how / #worlds / #teachers links glide; only while the landing page is open. */
+  html:has(.hp-page) { scroll-behavior: smooth }
 }
 
 /* Scroll reveal: `data-reveal` waits hidden until the

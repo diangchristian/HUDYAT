@@ -4,6 +4,10 @@ export type PracticePrompt = {
   referenceVideoUrl?: string;
 };
 
+/** A still from a Cloudinary video (its frame at 1 s), for signs that have a video but no picture. */
+export const videoFrameUrl = (videoUrl?: string | null) =>
+  videoUrl?.includes("/video/upload/") ? videoUrl.replace("/video/upload/", "/video/upload/so_1/").replace(/\.\w+$/, ".jpg") : undefined;
+
 export function categorySlug(title: string) {
   return title.trim().toLowerCase().replace(/\s+/g, "-");
 }

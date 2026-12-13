@@ -2,7 +2,8 @@
  * First-time tour of the student pages: one guided walk (Home → Learn → Practice →
  * Quiz → My Progress → Settings). The screen dims, the feature being explained stays
  * clear with a glowing outline, and a speech bubble says what it does. It starts on
- * Home until finished or skipped; Settings has a button to replay it.
+ * Home until finished (no Skip: every new learner sees each page); Settings has a button to replay it.
+ * LessonTour is a shorter one for the first lesson a child opens, with the same bubbles.
  */
 import { useCallback, useEffect, useState, type ReactNode } from "react";
 import { Pointer } from "lucide-react";
@@ -85,6 +86,7 @@ const TOUR: Step[] = [
 ];
 
 const doneKey = (userId: string) => `hudyat-tour-done:${userId}`;
+const lessonDoneKey = (userId: string) => `hudyat-lesson-tour-done:${userId}`;
 
 // Desktop sidebar and phone bottom nav both render every link; only one is visible.
 const findVisible = (selector: string) =>
@@ -243,7 +245,7 @@ export function StudentTour() {
   const key = doneKey(user.id);
 
   if (index === null) {
-    // Starts on Home until finished or skipped; the Settings replay button clears the flag.
+    // Starts on Home until finished; the Settings replay button clears the flag.
     if (pathname === HOME && !localStorage.getItem(key)) setIndex(0);
     return null;
   }
@@ -254,14 +256,11 @@ export function StudentTour() {
     setIndex(null);
   };
   const next = () => (index === TOUR.length - 1 ? close() : setIndex(index + 1));
-  const skip = (
-    <button type="button" onClick={close} className="min-h-11 px-1 text-sm font-bold text-muted-foreground underline">
-      Skip
-    </button>
-  );
+  // No Skip: it shows once, so a new learner walks through every page. Keeps NEXT on the right.
+  const spacer = <span />;
 
   if (step.kind === "hello") {
-    return <Bubble icon="👋" title="Hi there!" text="Let's look around together." actions={<>{skip}<ElevatedButton text="LET'S GO!" onClick={next} /></>} />;
+    return <Bubble icon="👋" title="Hi there!" text="Let's look around together." actions={<>{spacer}<ElevatedButton text="LET'S GO!" onClick={next} /></>} />;
   }
   if (step.kind === "bye") {
     return <Bubble icon="🎉" title="You're ready!" text="Have fun signing!" actions={<><span /><ElevatedButton text="DONE" onClick={next} /></>} />;
@@ -283,7 +282,7 @@ export function StudentTour() {
         title={page.nav === "Other" ? `Tap here for ${page.title}!` : `Tap ${page.title}!`}
         text={page.summary}
         progress={step.page}
-        actions={<>{skip}<ElevatedButton text="TAKE ME" variant="secondary" onClick={() => navigate(page.path)} /></>}
+        actions={<>{spacer}<ElevatedButton text="TAKE ME" variant="secondary" onClick={() => navigate(page.path)} /></>}
       />
     );
   }
@@ -297,7 +296,52 @@ export function StudentTour() {
       text={spot.text}
       extra={spot.extra}
       progress={step.page}
-      actions={<>{skip}<ElevatedButton text="NEXT" onClick={next} /></>}
+      actions={<>{spacer}<ElevatedButton text="NEXT" onClick={next} /></>}
+    />
+  );
+}
+
+// The lesson screen's parts, marked with data-tour in learn-session.tsx.
+const LESSON_SPOTS: Spot[] = [
+  { target: "lesson-trail", text: "This is your sign trail. Each new sign is a stop on the way." },
+  { target: "lesson-steps", text: "Every sign has 4 steps. Tap a step to go back to it.", extra: <LessonSteps /> },
+  { target: "lesson-next", text: "Tap NEXT to go on. On Try, show the sign to your camera!" },
+];
+
+/** First time a child opens any lesson: hello, then the trail, the steps and NEXT. */
+export function LessonTour() {
+  const { data: user } = useCurrentUser();
+  const [index, setIndex] = useState<number | null>(null);
+
+  if (!user) return null;
+  const key = lessonDoneKey(user.id);
+  if (index === null) {
+    if (!localStorage.getItem(key)) setIndex(0);
+    return null;
+  }
+
+  const close = () => {
+    localStorage.setItem(key, "1");
+    setIndex(null);
+  };
+  const skip = (
+    <button type="button" onClick={close} className="min-h-11 px-1 text-sm font-bold text-muted-foreground underline">
+      Skip
+    </button>
+  );
+
+  if (index === 0) {
+    return <Bubble icon="📖" title="Your first lesson!" text="Let me show you how it works." actions={<>{skip}<ElevatedButton text="SHOW ME" onClick={() => setIndex(1)} /></>} />;
+  }
+  const spot = LESSON_SPOTS[index - 1];
+  const last = index === LESSON_SPOTS.length;
+  return (
+    <Bubble
+      key={index}
+      selector={`[data-tour="${spot.target}"]`}
+      text={spot.text}
+      extra={spot.extra}
+      actions={<>{last ? <span /> : skip}<ElevatedButton text={last ? "LET'S START!" : "NEXT"} onClick={() => (last ? close() : setIndex(index + 1))} /></>}
     />
   );
 }
@@ -311,7 +355,10 @@ export function ReplayTourButton() {
       text="SHOW ME AROUND"
       variant="secondary"
       onClick={() => {
-        if (user) localStorage.removeItem(doneKey(user.id));
+        if (user) {
+          localStorage.removeItem(doneKey(user.id));
+          localStorage.removeItem(lessonDoneKey(user.id));
+        }
         navigate(HOME);
       }}
     />

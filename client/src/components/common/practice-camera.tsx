@@ -7,7 +7,7 @@ import {CAMERA_SIZE,isLabEnabled,loadSettings,saveSettings,type RecognitionSetti
 import {RecognitionLab} from "@/features/fsl-recognition/recognition-lab";
 import {isDiagnosticsEnabled} from "@/features/fsl-recognition/landmark-diagnostics";
 import {LandmarkDiagnosticsPanel} from "@/features/fsl-recognition/landmark-diagnostics-panel";
-import { Ban, Camera, CameraOff, Check, Droplets, Wallpaper, X } from "lucide-react";
+import { Ban, Camera, CameraOff, Droplets, Wallpaper } from "lucide-react";
 import ElevatedButton from "@/components/ui/elavated-button";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
@@ -16,7 +16,9 @@ import { useCameraPreference } from "@/lib/camera-preference";
 import { cameraGrantRemembered, forgetCameraGrant } from "@/lib/camera-session";
 import { CAMERA_BACKGROUNDS, useCameraBackground, type CameraBackground } from "@/lib/camera-background";
 import { publicAsset } from "@/features/fsl-recognition/registry";
+import { CameraFeedback } from "@/components/common/assessment-feedback";
 
+export const CORRECT_MS=1500;
 const ROUND_BUTTON="flex size-11 shrink-0 items-center justify-center rounded-full bg-background/90 text-foreground shadow-sm transition-colors hover:bg-background focus-visible:ring-4 focus-visible:ring-hudyat-gold focus-visible:outline-none active:scale-95 sm:size-9";
 
 // fillOnPhone: below tablet width, fill the parent's height instead of a fixed 16:9 frame (practice page).
@@ -34,7 +36,7 @@ export default function PracticeCamera({category,targetLabel,onCorrect,onWrong,o
   const [hold,setHold]=useState<HoldFeedback|null>(null);
   const background=useCameraBackground(s=>s.choice);
   const [picking,setPicking]=useState(false);
-  const [feedback,setFeedback]=useState<{kind:'correct'|'wrong';target?:string}|null>(null);
+  const [feedback,setFeedback]=useState<{kind:'correct'|'wrong';target?:string;at:number}|null>(null);
   const feedbackTimer=useRef<ReturnType<typeof setTimeout>|undefined>(undefined);
   useEffect(()=>()=>{clearTimeout(feedbackTimer.current);},[targetLabel,category,isLive]);
   const successSound=useRef<HTMLAudioElement|null>(null);
@@ -67,7 +69,7 @@ export default function PracticeCamera({category,targetLabel,onCorrect,onWrong,o
     onWrong?.();
     if(quietWrong)return;
     clearTimeout(feedbackTimer.current);
-    setFeedback({kind:'wrong',target:targetLabel});
+    setFeedback({kind:'wrong',target:targetLabel,at:Date.now()});
     feedbackTimer.current=setTimeout(()=>setFeedback(null),1800);
     const sound=wrongSound.current??new Audio(import.meta.env.BASE_URL+'sounds/wrong.mp3');
     wrongSound.current=sound;sound.muted=false;sound.currentTime=0;
@@ -75,13 +77,13 @@ export default function PracticeCamera({category,targetLabel,onCorrect,onWrong,o
   };
   const recognized=()=>{
     clearTimeout(feedbackTimer.current);
-    setFeedback({kind:'correct',target:targetLabel});
+    setFeedback({kind:'correct',target:targetLabel,at:Date.now()});
     wrongSound.current?.pause();
     const sound=successSound.current??new Audio(import.meta.env.BASE_URL+'sounds/correct.mp3');
     successSound.current=sound;sound.muted=false;sound.currentTime=0;
     void sound.play().catch(error=>console.warn('Success sound could not play:',error));
-    // Briefly show success before advancing; navigation or camera stop cancels this timer.
-    feedbackTimer.current=setTimeout(()=>{setFeedback(null);onCorrect?.();},650);
+    // Show the Correct! card before advancing; navigation or camera stop cancels this timer.
+    feedbackTimer.current=setTimeout(()=>{setFeedback(null);onCorrect?.();},CORRECT_MS);
   };
 
   // The coaching line ("no hand detected", "hold your sign steady") is the main thing to read while signing, so it takes over the camera chip on the video.
@@ -157,6 +159,10 @@ export default function PracticeCamera({category,targetLabel,onCorrect,onWrong,o
             </div>
           )}
 
+          {result && (
+            <CameraFeedback key={feedback!.at} isCorrect={result==='correct'} />
+          )}
+
           {isLive && picking && (
             <BackgroundPicker choice={background} onPick={c=>{useCameraBackground.getState().choose(c);setPicking(false);}} onClose={()=>setPicking(false)} />
           )}
@@ -164,15 +170,11 @@ export default function PracticeCamera({category,targetLabel,onCorrect,onWrong,o
           {isLive && (
             <div className="absolute inset-x-3 top-3 flex items-center justify-between gap-2">
               <div className="flex flex-wrap items-center gap-2">
-              {/* One chip for hints and results: it recolours and pops in place, so nothing else on the video moves. */}
-              {(result || coach) && (
-                <span role="status" aria-live="polite" aria-atomic="true" className={cn("rounded-full px-3 py-1 text-sm font-extrabold shadow-sm transition-colors duration-200", result==='correct'?"bg-green-100 text-green-800":result==='wrong'?"bg-red-100 text-red-800":"bg-background/95 text-foreground")}>
-                  <span key={result??'hint'} className="inline-flex items-center duration-200 ease-out animate-in fade-in-0 zoom-in-90 motion-reduce:animate-none">
-                    {result==='correct'?<Check aria-hidden="true" className="mr-1.5 size-4" strokeWidth={3}/>
-                      :result==='wrong'?<X aria-hidden="true" className="mr-1.5 size-4" strokeWidth={3}/>
-                      :<span aria-hidden="true" className={cn("mr-2 inline-block size-2 rounded-full", preparing?"animate-pulse bg-hudyat-gold motion-reduce:animate-none":"bg-green-500")} />}
-                    {result==='correct'?'Correct':result==='wrong'?'Try again':coach}
-                  </span>
+              {/* The coaching hint; results show as the Correct! / Not quite card instead. */}
+              {coach && !result && (
+                <span role="status" aria-live="polite" aria-atomic="true" className="rounded-full bg-background/95 px-3 py-1 text-sm font-extrabold text-foreground shadow-sm">
+                  <span aria-hidden="true" className={cn("mr-2 inline-block size-2 rounded-full", preparing?"animate-pulse bg-hudyat-gold motion-reduce:animate-none":"bg-green-500")} />
+                  {coach}
                 </span>
               )}
               </div>

@@ -21,6 +21,13 @@ export function login(identifier: string, password: string) {
   );
 }
 
+/** Public learner sign-up; logs the new account in. */
+export function signup(fullName: string, username: string, password: string) {
+  return unwrap<{ user: AuthUser; token: string }>(
+    api.post("/api/auth/signup", { fullName, username, password }),
+  );
+}
+
 /** `identifier` is a username or an email. */
 export function teacherLogin(identifier: string, password: string) {
   return unwrap<{ user: AuthUser; token: string }>(

@@ -1,10 +1,10 @@
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { Eye, EyeOff, Lock, User, X } from "lucide-react";
+import { Eye, EyeOff, Lock, Smile, User, X } from "lucide-react";
 
 import ElevatedButton from "@/components/ui/elavated-button";
 import { Input } from "@/components/ui/input";
-import { LessonCharacter } from "@/components/common/learn-card/characters";
+import { ClassicLessonCharacter as LessonCharacter } from "@/components/common/learn-card/characters-classic";
 import "@/components/common/learn-card/learn-card.css";
 
 import { isStandalonePwa } from "@/lib/pwa";
@@ -13,7 +13,10 @@ type LoginScreenProps = {
   heading: string;
   identifierPlaceholder: string;
   /** Throws with a user-facing message when the login fails. */
-  onLogin: (identifier: string, password: string) => Promise<void>;
+  onLogin: (identifier: string, password: string, fullName: string) => Promise<void>;
+  /** Sign-up mode: asks for a full name too. */
+  withName?: boolean;
+  submitText?: string;
   /** Shown under the form, e.g. a link to the other role's login. */
   footer?: ReactNode;
 };
@@ -28,10 +31,13 @@ const LoginScreen = ({
   heading,
   identifierPlaceholder,
   onLogin,
+  withName = false,
+  submitText = "LOG IN",
   footer,
 }: LoginScreenProps) => {
   const navigate = useNavigate();
 
+  const [fullName, setFullName] = useState("");
   const [identifier, setIdentifier] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -44,7 +50,7 @@ const LoginScreen = ({
     setIsSubmitting(true);
 
     try {
-      await onLogin(identifier, password);
+      await onLogin(identifier, password, fullName);
     } catch (loginError) {
       setError(
         loginError instanceof Error
@@ -80,13 +86,33 @@ const LoginScreen = ({
         </h1>
 
         <form onSubmit={handleLogin} className="flex w-full flex-col gap-4">
+          {withName && (
+            <div className="relative">
+              <Smile
+                aria-hidden="true"
+                className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+              />
+              <Input
+                autoFocus
+                placeholder="Full name"
+                aria-label="Full name"
+                id="fullName"
+                autoComplete="name"
+                value={fullName}
+                onChange={(e) => setFullName(e.target.value)}
+                disabled={isSubmitting}
+                className="border-3 bg-white py-6 pl-12 pr-4 font-body text-base font-bold"
+              />
+            </div>
+          )}
+
           <div className="relative">
             <User
               aria-hidden="true"
               className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
             />
             <Input
-              autoFocus
+              autoFocus={!withName}
               placeholder={identifierPlaceholder}
               aria-label={identifierPlaceholder}
               id="username"
@@ -105,6 +131,7 @@ const LoginScreen = ({
             />
             <Input
               id="password"
+              autoComplete={withName ? "new-password" : "current-password"}
               type={showPassword ? "text" : "password"}
               placeholder="Password"
               aria-label="Password"
@@ -134,7 +161,7 @@ const LoginScreen = ({
           )}
 
           <ElevatedButton
-            text={isSubmitting ? "LOGGING IN..." : "LOG IN"}
+            text={isSubmitting ? "PLEASE WAIT..." : submitText}
             variant="primary"
             size="lg"
             className="w-full"

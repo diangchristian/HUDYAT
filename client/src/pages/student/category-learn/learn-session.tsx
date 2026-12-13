@@ -12,20 +12,21 @@ import { useNavigate, useSearchParams } from "react-router";
 
 import type { LessonStep } from "@/api/learning-api";
 import { CATEGORIES } from "@/components/common/categories.constants";
-import { LessonCharacter } from "@/components/common/learn-card/characters";
+import { ClassicLessonCharacter as LessonCharacter } from "@/components/common/learn-card/characters-classic";
 import LessonStage from "@/components/common/learn-card/lesson-stage";
 import ElevatedButton from "@/components/ui/elavated-button";
 import { usePreloadRecognition } from "@/features/fsl-recognition/preload";
 import { useSaveLessonCheckpoint } from "@/hooks/use-save-lesson-checkpoint";
+import { LessonTour } from "@/layouts/student-nav/student-tour";
 import type { Pictures } from "@/lib/lesson-text";
-import { categorySlug, type PracticePrompt } from "@/lib/practice";
+import { categorySlug, videoFrameUrl, type PracticePrompt } from "@/lib/practice";
 import { cn } from "@/lib/utils";
 
 import Celebration, { CHEER_MS, type CheerKind } from "./celebration";
 import StepCard from "./step-cards";
 // PROTOTYPE, delete me: ?variant=when-* compares When to Use designs (dev only).
 import PrototypeSwitcher from "@/components/prototype/prototype-switcher";
-import { isWhenVariant, videoFrameUrl, WHEN_VARIANTS } from "./when-to-use-prototype";
+import { isWhenVariant, WHEN_VARIANTS } from "./when-to-use-prototype";
 import { STEPS, STEP_META } from "./step-meta";
 import "./learn-session.css";
 
@@ -158,10 +159,11 @@ export default function LearnSession({ categoryId, title, prompts, initialGestur
 
   return (
     <div className="min-h-dvh bg-[#FFF8E7] pb-[calc(9.5rem+env(safe-area-inset-bottom))] font-body sm:pb-[calc(6.5rem+env(safe-area-inset-bottom))]">
+      <LessonTour />
       {cheer && <Celebration key={cheer.at} kind={cheer.kind} label={cheer.label} count={cheer.count} durationMs={CHEER_MS[cheer.kind]} />}
 
       {/* SIGN TRAIL */}
-      <section aria-label="Your sign trail" className={cn("relative overflow-hidden rounded-b-[2rem] border-b-4 border-white shadow-[0_6px_0_#0000000d] transition-[height] duration-300 motion-reduce:transition-none", compact ? "h-32 sm:h-40" : "h-44 sm:h-60")}>
+      <section aria-label="Your sign trail" data-tour="lesson-trail" className={cn("relative overflow-hidden rounded-b-[2rem] border-b-4 border-white shadow-[0_6px_0_#0000000d] transition-[height] duration-300 motion-reduce:transition-none", compact ? "h-32 sm:h-40" : "h-44 sm:h-60")}>
         {/* The world is backdrop: faded so its decorations (even letters, on Alphabet) don't compete with the stops. */}
         <div className={cn("absolute inset-0 opacity-55", `ls-mood-${MOOD[step]}`)}>
           <LessonStage title={title} color={color} className="!h-full [&>span.lc-shadow]:hidden [&>svg]:hidden" />
@@ -286,7 +288,7 @@ export default function LearnSession({ categoryId, title, prompts, initialGestur
         className="fixed inset-x-0 bottom-0 z-30 rounded-t-3xl border-t-4 border-hudyat-gold/30 bg-white/95 px-4 pt-3 pb-[calc(.75rem+env(safe-area-inset-bottom))] backdrop-blur"
       >
         <div className="mx-auto flex max-w-3xl flex-col gap-3 sm:flex-row sm:items-center">
-          <ol className="relative flex flex-1 items-center justify-between px-1">
+          <ol data-tour="lesson-steps" className="relative flex flex-1 items-center justify-between px-1">
             <span aria-hidden="true" className="absolute inset-x-7 top-1/2 h-1.5 -translate-y-1/2 rounded-full bg-[#E5E5E5]" />
             <span
               aria-hidden="true"
@@ -316,7 +318,7 @@ export default function LearnSession({ categoryId, title, prompts, initialGestur
               );
             })}
           </ol>
-          <div className="flex gap-2">
+          <div data-tour="lesson-next" className="flex gap-2">
             <button
               type="button"
               aria-label="Back"

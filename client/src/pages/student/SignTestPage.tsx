@@ -10,7 +10,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ArrowRight, Check, Hand, SkipForward, Star, Timer, X } from "lucide-react";
 import { useNavigate, useParams } from "react-router";
 
-import PracticeCamera from "@/components/common/practice-camera";
+import PracticeCamera, { CORRECT_MS } from "@/components/common/practice-camera";
 import QuizSummary from "@/components/common/quiz-summary";
 import ElevatedButton from "@/components/ui/elavated-button";
 import { usePreloadRecognition } from "@/features/fsl-recognition/preload";
@@ -31,7 +31,7 @@ const WINDOW_MS = 30_000;
 const PASS = 0.8; // same rule as the server (utils/passing.ts)
 const FEEDBACK_MS = 1300; // the "correct" / "time's up" moment; the next sign's 30 s start after it
 // The camera confirms a correct sign 650 ms after showing it; wait that long past 0 s before a timeout.
-const CORRECT_GRACE_MS = 700;
+const CORRECT_GRACE_MS = CORRECT_MS + 300; // the camera reports a correct sign only after its Correct! card
 const TICK_MS = 200;
 const NUDGE_MS = 1400;
 const NUDGE_COOLDOWN_MS = 2600; // "not yet" at most this often, so a moving hand doesn't flicker it

@@ -1,7 +1,6 @@
 /*
- * BACKUP — the original ("classic") lesson characters, replaced by the buddies
- * in ./characters.tsx. Not used anywhere; swap `ClassicLessonCharacter` back in
- * for `LessonCharacter` to restore them.
+ * The original ("classic") lesson characters, used on the student pages and the landing page.
+ * The buddies (LessonCharacter in ./characters.tsx) are kept but not shown anywhere.
  *
  * Living lesson characters for the Learn page cards: flat fills with a
  * bottom-right shade rim, eyes that blink and glance around, idle motion.
@@ -45,7 +44,8 @@ function Body({ d, tone, children }: { d: string; tone: Tone; children?: React.R
   );
 }
 
-function Face({ x, y, s = 1, asleep }: { x: number; y: number; s?: number; asleep?: boolean }) {
+// rim: outline the eye whites, for faces drawn on a white body (Calendar) where they would vanish.
+function Face({ x, y, s = 1, asleep, rim }: { x: number; y: number; s?: number; asleep?: boolean; rim?: string }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       {asleep ? (
@@ -54,8 +54,8 @@ function Face({ x, y, s = 1, asleep }: { x: number; y: number; s?: number; aslee
         <>
           <g className="lc-eyes">
             <g className="lc-blink">
-              <ellipse cx={-8} cy={0} rx={6.5} ry={7.5} fill="#fff" />
-              <ellipse cx={8} cy={0} rx={6.5} ry={7.5} fill="#fff" />
+              <ellipse cx={-8} cy={0} rx={6.5} ry={7.5} fill="#fff" stroke={rim} strokeWidth={1.5} />
+              <ellipse cx={8} cy={0} rx={6.5} ry={7.5} fill="#fff" stroke={rim} strokeWidth={1.5} />
               <g className="lc-look">
                 <circle cx={-7} cy={1} r={3.6} fill={PUPIL} />
                 <circle cx={9} cy={1} r={3.6} fill={PUPIL} />
@@ -146,7 +146,7 @@ const CHARACTERS: Record<string, Draw> = {
       </Body>
       <rect x={24} y={8} width={7} height={16} rx={3.5} fill="#AFAFAF" />
       <rect x={49} y={8} width={7} height={16} rx={3.5} fill="#AFAFAF" />
-      <Face x={40} y={50} asleep={z} />
+      <Face x={40} y={50} asleep={z} rim="#AFAFAF" />
     </g>
   ),
   "WH Questions": (c, z) => (

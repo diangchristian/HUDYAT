@@ -1,5 +1,5 @@
 /*
- * Landing page: a classroom full of lesson buddies, then sections joined by
+ * Landing page: a classroom full of lesson characters, then sections joined by
  * wavy edges (cream → blue → white → gold → sky → sand → blue → cream).
  * Elements marked with `rv()` animate in as they scroll into view (home-page.css).
  * Accounts are teacher-issued, so every call to action points to log in.
@@ -10,7 +10,8 @@ import { BarChart3, Camera, ClipboardList, Eye, Hand, Star, Trophy } from "lucid
 
 import ElevatedButton from "@/components/ui/elavated-button";
 import { CATEGORIES } from "@/components/common/categories.constants";
-import { LessonCharacter, PALETTE } from "@/components/common/learn-card/characters";
+import { PALETTE } from "@/components/common/learn-card/characters";
+import { ClassicLessonCharacter as LessonCharacter } from "@/components/common/learn-card/characters-classic";
 import { WorldStage } from "@/components/common/learn-card/worlds";
 import { cn } from "@/lib/utils";
 import "@/components/common/learn-card/learn-card.css";
@@ -255,7 +256,7 @@ function Classroom() {
           </At>
         ))}
 
-        {/* the buddies at play */}
+        {/* the characters at play */}
         <B title="Greetings" x={4} y={272} size={122} d={0.60} />
         <B title="Calendar" x={344} y={280} size={110} d={0.84} />
         <B title="Shapes" x={466} y={300} size={100} d={0.96} />
@@ -343,7 +344,7 @@ function MadeForHands() {
       <div className="mx-auto grid max-w-6xl items-center gap-16 px-4 pb-24 pt-20 sm:px-6 md:grid-cols-2">
         <div className="relative mx-auto mb-24 w-full max-w-md md:mb-0">
           <div {...rv("pop")} className="rotate-[-3deg] rounded-[28px] bg-[#FFC145] p-3 shadow-[0_10px_0_#004F8A]">
-            <img src="/hero_img.jpg" alt="A student practising Filipino Sign Language" className="aspect-[4/3] w-full rounded-[20px] object-cover" />
+            <img src="/hero_img.webp" width={1200} height={669} loading="lazy" decoding="async" alt="A student practising Filipino Sign Language" className="aspect-[4/3] w-full rounded-[20px] object-cover" />
           </div>
           <div {...rv("left", 0.35)} className="group absolute -bottom-24 left-0 size-24 sm:-bottom-20 sm:-left-20 sm:size-32">
             <LessonCharacter title="Greetings" color={color("Greetings")} className="size-full" />
@@ -425,13 +426,16 @@ function WorldsMarquee() {
   return (
     <section id="worlds" className="overflow-hidden pb-16 text-center" style={{ background: PAPER }}>
       <Title tone="solid" className="mb-6 text-3xl">9 worlds to explore</Title>
-      <div {...rv("up", 0.15)} className="hp-marquee flex w-max gap-4">
-        {row.map((c, i) => (
-          <span key={i} className="group inline-flex items-center gap-2 rounded-full border-2 border-[#F3E2B8] bg-white py-1 pl-1 pr-5 font-body text-lg font-black text-gray-800">
-            <LessonCharacter title={c.title} color={c.color} className="size-14" />
-            {c.title}
-          </span>
-        ))}
+      {/* Reveal on the wrapper: on the same element its animation would replace the marquee's. */}
+      <div {...rv("up", 0.15)}>
+        <div className="hp-marquee flex w-max gap-4">
+          {row.map((c, i) => (
+            <span key={i} className="group inline-flex items-center gap-2 rounded-full border-2 border-[#F3E2B8] bg-white py-1 pl-1 pr-5 font-body text-lg font-black text-gray-800">
+              <LessonCharacter title={c.title} color={c.color} className="size-14" />
+              {c.title}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   );
@@ -633,7 +637,7 @@ function Footer() {
 export default function HomePage() {
   const root = useReveal();
   return (
-    <div ref={root} className="min-h-screen overflow-x-hidden" style={{ background: CREAM }}>
+    <div ref={root} className="hp-page min-h-screen overflow-x-hidden" style={{ background: CREAM }}>
       <Hero />
       <div style={{ background: "#FFEFC7" }}><Wave fill={BLUE} className="-mt-px" /></div>
       <MadeForHands />

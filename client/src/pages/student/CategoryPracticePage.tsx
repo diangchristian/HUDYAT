@@ -10,7 +10,7 @@ import { ArrowLeft, ArrowRight, House, LayoutGrid, RotateCcw, Star } from "lucid
 import { useNavigate, useParams } from "react-router";
 
 import { CATEGORIES } from "@/components/common/categories.constants";
-import { LessonCharacter } from "@/components/common/learn-card/characters";
+import { ClassicLessonCharacter as LessonCharacter } from "@/components/common/learn-card/characters-classic";
 import PracticeCamera from "@/components/common/practice-camera";
 import SessionHeader from "@/components/common/session-header";
 import ElevatedButton from "@/components/ui/elavated-button";

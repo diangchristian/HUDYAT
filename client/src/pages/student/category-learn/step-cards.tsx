@@ -11,7 +11,7 @@ import { useState } from "react";
 
 import type { LessonStep } from "@/api/learning-api";
 import type { CategoryColor } from "@/components/common/categories.constants";
-import { LessonCharacter } from "@/components/common/learn-card/characters";
+import { ClassicLessonCharacter as LessonCharacter } from "@/components/common/learn-card/characters-classic";
 import ReferenceMedia from "@/components/common/reference-media";
 import LessonPicture from "@/components/common/lesson-picture";
 import { pictureKey, readingParts, signMeaningText, signWhenToUseText, type Pictures } from "@/lib/lesson-text";

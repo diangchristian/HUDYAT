@@ -2,6 +2,7 @@ import type { UserRole } from "../generated/prisma/enums.js";
 import { prisma } from "../config/db.js";
 import bcrypt from "bcryptjs";
 import { generateToken } from "../utils/generateToken.js";
+import { createLearner } from "../services/account.service.js";
 import {
   type Request,
   type Response,
@@ -108,6 +109,37 @@ const authenticate = async (
       token,
     },
   });
+};
+
+/*
+ * Public learner sign-up (added for the survey deployment): creates a learner
+ * account and logs it in. Teachers and admins are still only created by staff.
+ */
+export const signup = async (req: Request, res: Response) => {
+  try {
+    const learner = await createLearner(null, req.body);
+    const token = generateToken(learner.id, res);
+
+    return res.status(201).json({
+      status: "success",
+      data: {
+        user: toAuthUser({
+          ...learner,
+          email: null,
+          role: "LEARNER",
+          mustChangePassword: false,
+          learnerProfile: { fullName: learner.fullName, avatarKey: null },
+        }),
+        token,
+      },
+    });
+  } catch (error) {
+    const statusCode = (error as { statusCode?: number })?.statusCode;
+    if (!statusCode) console.error(error);
+    return res.status(statusCode ?? 500).json({
+      message: statusCode && error instanceof Error ? error.message : "Unable to create your account.",
+    });
+  }
 };
 
 export const login = (req: Request, res: Response) =>

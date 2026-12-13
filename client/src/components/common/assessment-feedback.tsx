@@ -19,17 +19,36 @@ const STARS = Array.from({ length: 10 }, (_, i) => {
 });
 
 /** The celebration behind the check: rings and stars bursting out of the badge. */
-function CorrectBadge() {
+function CorrectBadge({ compact = false }: { compact?: boolean }) {
   return (
-    <span className="relative z-10 flex size-28 items-center justify-center rounded-full bg-white text-green-700 shadow-xl motion-safe:animate-[feedback-pop_.45s_ease-out] sm:size-36">
+    <span className={`relative z-10 flex items-center justify-center rounded-full bg-white text-green-700 shadow-xl motion-safe:animate-[feedback-pop_.45s_ease-out] ${compact ? "size-16" : "size-28 sm:size-36"}`}>
       {[0, 250].map((delay) => (
         <span key={delay} aria-hidden="true" className="absolute inset-0 rounded-full border-4 border-white motion-reduce:hidden" style={{ animation: `feedback-ring 1s ease-out ${delay}ms both` }} />
       ))}
       {STARS.map(({ x, y }) => (
         <Star key={x + y} aria-hidden="true" className="absolute top-1/2 left-1/2 size-7 fill-hudyat-gold text-hudyat-gold motion-reduce:hidden" style={{ "--x": x, "--y": y, animation: "feedback-star 1.1s ease-out 150ms both" } as CSSProperties} />
       ))}
-      <Check aria-hidden="true" className="size-20 sm:size-24" strokeWidth={4} />
+      <Check aria-hidden="true" className={compact ? "size-12" : "size-20 sm:size-24"} strokeWidth={4} />
     </span>
+  );
+}
+
+/** Camera results share the quiz celebration without blocking signing or camera controls. */
+export function CameraFeedback({ isCorrect }: { isCorrect: boolean }) {
+  return (
+    <div className={`pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 overflow-hidden rounded-lg p-4 text-center text-white ${isCorrect ? "bg-gradient-to-b from-green-500/90 to-green-700/95" : "bg-[#d95849]/90 motion-safe:animate-[feedback-nudge_.4s_ease-in-out]"}`}>
+      <style>{MOTION}</style>
+      {isCorrect && Array.from({ length: 20 }, (_, i) => (
+        <span key={i} aria-hidden="true" className="absolute top-0 size-2 rounded-sm motion-reduce:hidden" style={{ left: `${2 + i * 5}%`, background: CONFETTI_COLORS[i % 4], animation: `feedback-confetti 1.3s ease-in ${(i % 4) * 80}ms both` }} />
+      ))}
+      {isCorrect ? <CorrectBadge compact /> : (
+        <span className="flex size-16 items-center justify-center rounded-full bg-white text-[#d95849] motion-safe:animate-[feedback-pop_.4s_ease-out]">
+          <X aria-hidden="true" className="size-12" strokeWidth={4} />
+        </span>
+      )}
+      <p role="status" aria-live="polite" className="relative z-10 text-3xl font-extrabold sm:text-4xl">{isCorrect ? "Correct!" : "Not quite"}</p>
+      <p className="relative z-10 text-lg font-bold">{isCorrect ? "Great job!" : "Try again. You can do it!"}</p>
+    </div>
   );
 }
 
@@ -46,8 +65,11 @@ function CorrectSign({ answer, large = false }: { answer?: Answer; large?: boole
   );
 }
 
-/** Fills the question card right after checking; tap or wait and the answers show underneath. */
-export function FeedbackOverlay({ isCorrect, correctAnswer, streak }: { isCorrect: boolean; correctAnswer?: Answer; streak: number }) {
+/**
+ * Fills the question card right after checking; tap or wait and the answers show underneath.
+ * Also covers the camera after a recognised or wrong sign; `compact` shrinks the content for that smaller box.
+ */
+export function FeedbackOverlay({ isCorrect, correctAnswer, streak = 0, compact = false }: { isCorrect: boolean; correctAnswer?: Answer; streak?: number; compact?: boolean }) {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
     // Wrong stays longer: the child needs time to study the right sign.
@@ -70,24 +92,26 @@ export function FeedbackOverlay({ isCorrect, correctAnswer, streak }: { isCorrec
           {Array.from({ length: 40 }, (_, i) => (
             <span key={i} aria-hidden="true" className={`absolute top-0 motion-reduce:hidden ${i % 2 ? "size-3 rounded-full" : "h-4 w-2 rounded-sm"}`} style={{ left: `${1 + i * 2.5}%`, background: CONFETTI_COLORS[i % 4], animation: `feedback-confetti ${1.3 + (i % 4) * .2}s ease-in ${(i % 8) * 80}ms both` }} />
           ))}
-          <CorrectBadge />
-          <span role="status" className="relative z-10 text-5xl font-extrabold drop-shadow-md motion-safe:animate-[feedback-pop_.45s_ease-out_.15s_both] sm:text-6xl">Correct!</span>
-          {/* The sign they got right, so the win also reinforces what it looks like. */}
-          <span className="relative z-10 flex w-full flex-col items-center [&_img]:max-h-[18dvh]"><CorrectSign answer={correctAnswer} large /></span>
-          <span className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-1.5 text-xl font-bold text-green-800">
-            <Star aria-hidden="true" className="size-6 fill-hudyat-gold text-hudyat-gold" />
-            {streak >= 2 ? `${streak} in a row!` : "Great job!"}
+          <span className={`relative z-10 flex flex-col items-center gap-4 ${compact ? "scale-[.5]" : ""}`}>
+            <CorrectBadge />
+            <span role="status" className="relative z-10 text-5xl font-extrabold drop-shadow-md motion-safe:animate-[feedback-pop_.45s_ease-out_.15s_both] sm:text-6xl">Correct!</span>
+            {/* The sign they got right, so the win also reinforces what it looks like. */}
+            <span className="relative z-10 flex w-full flex-col items-center [&_img]:max-h-[18dvh]"><CorrectSign answer={correctAnswer} large /></span>
+            <span className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-1.5 text-xl font-bold text-green-800">
+              <Star aria-hidden="true" className="size-6 fill-hudyat-gold text-hudyat-gold" />
+              {streak >= 2 ? `${streak} in a row!` : "Great job!"}
+            </span>
           </span>
         </>
       ) : (
-        <>
+        <span className={`flex flex-col items-center gap-4 ${compact ? "scale-[.5]" : ""}`}>
           <span className="flex size-20 items-center justify-center rounded-full bg-white text-[#d95849] motion-safe:animate-[feedback-pop_.4s_ease-out]">
             <X aria-hidden="true" className="size-14" strokeWidth={4} />
           </span>
           <span role="status" className="text-4xl font-extrabold sm:text-5xl">Not quite</span>
           <span className="text-xl">This is the right sign:</span>
           <CorrectSign answer={correctAnswer} large />
-        </>
+        </span>
       )}
     </button>
   );
