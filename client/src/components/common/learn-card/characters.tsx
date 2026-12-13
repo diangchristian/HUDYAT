@@ -177,8 +177,9 @@ const BUDDIES: Record<string, Draw> = {
     <>
       <Blob tone={c} hat={<path d="M56 28 q-4 -12 9 -14 q-6 7 -1 14z" fill="#5B3A29" stroke="#3E2619" strokeWidth={2} strokeLinejoin="round" />} />
       <g className="lc-float" style={{ animationDelay: "-.5s" }}>
-        <path d={`${rr(2, 2, 34, 22, 11)} M12 22 l-2 9 l10 -8z`} fill="#fff" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
-        <text x={19} y={18} textAnchor="middle" fontSize={12} fontWeight={900} fill={c.dark}>Hi!</text>
+        {/* one outline for pill + tail, with the tail pointing at the speaker's head */}
+        <path d="M13 2 h12 a11 11 0 0 1 0 22 h-1 l8 8 l-14 -8 h-5 a11 11 0 0 1 0 -22z" fill="#fff" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+        <text x={19} y={17.5} textAnchor="middle" fontSize={12} fontWeight={900} fill={c.dark}>Hi!</text>
       </g>
     </>
   ),

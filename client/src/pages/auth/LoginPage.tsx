@@ -17,11 +17,13 @@ const LoginPage = () => {
 
   return (
     <LoginScreen
-      heading="Log in"
+      heading="Welcome back!"
       identifierPlaceholder="Username"
       onLogin={handleLogin}
       footer={
-        <p className="text-sm font-body text-muted-foreground">
+        <p className="text-center text-sm font-bold text-gray-600">
+          No account yet? Ask your teacher for your username and password.
+          <br />
           Are you a teacher?{" "}
           <Link
             to="/teacher/login"

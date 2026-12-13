@@ -1,9 +1,11 @@
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
+import { Eye, EyeOff, Lock, User, X } from "lucide-react";
 
 import ElevatedButton from "@/components/ui/elavated-button";
 import { Input } from "@/components/ui/input";
-import { Eye, EyeOff, Lock, MoveLeft, User } from "lucide-react";
+import { LessonCharacter } from "@/components/common/learn-card/characters";
+import "@/components/common/learn-card/learn-card.css";
 
 import { isStandalonePwa } from "@/lib/pwa";
 
@@ -17,8 +19,10 @@ type LoginScreenProps = {
 };
 
 /*
- * The student login screen's markup. The page supplies the login call
- * and where to go next. (The staff portal has its own TeacherLoginPage.)
+ * The student login screen, dressed like the landing hero: cream backdrop,
+ * the waving Greetings buddy, a sticker heading and a wooden floor strip.
+ * The page supplies the login call and where to go next. (The staff portal
+ * has its own TeacherLoginPage.)
  */
 const LoginScreen = ({
   heading,
@@ -53,119 +57,96 @@ const LoginScreen = ({
   };
 
   return (
-    <div className="min-h-screen flex flex-col bg-white px-4">
-      {/* Back Button */}
+    <div className="relative flex min-h-svh flex-col bg-linear-to-b from-[#FFF8E8] to-[#FFEFC7]">
+      {/* The installed app opens straight here, so there's no landing page to go back to. */}
       {!isStandalonePwa() && (
-        <div className="pt-4">
-          <ElevatedButton
-            text="Back"
-            variant="secondary"
-            size="md"
-            onClick={() => navigate("/")}
-            icon={MoveLeft}
-            iconPosition="left"
-          />
-        </div>
+        <button
+          type="button"
+          onClick={() => navigate("/")}
+          aria-label="Close and go back"
+          className="absolute right-4 top-4 grid size-11 place-items-center rounded-full text-gray-500 hover:bg-black/5"
+        >
+          <X aria-hidden="true" className="size-7" strokeWidth={3} />
+        </button>
       )}
 
-      <div className="flex-1 flex items-center justify-center">
-        <div className="w-full max-w-md flex flex-col items-center gap-8">
-          {/* Welcome Section */}
-          <div className="flex flex-col items-center gap-4">
-            <h1 className="text-4xl md:text-5xl font-bold font-body text-foreground text-center">
-              Welcome to Hudyat
-            </h1>
+      <div className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center gap-5 px-4 py-10">
+        <div className="group size-32">
+          <LessonCharacter title="Greetings" color="orange" className="size-full" />
+        </div>
+
+        <h1 className="text-center font-body text-4xl font-black text-hudyat-gold [-webkit-text-stroke:6px_#6B4400] [paint-order:stroke_fill] [text-shadow:0_4px_0_#6B4400]">
+          {heading}
+        </h1>
+
+        <form onSubmit={handleLogin} className="flex w-full flex-col gap-4">
+          <div className="relative">
+            <User
+              aria-hidden="true"
+              className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
+            />
+            <Input
+              autoFocus
+              placeholder={identifierPlaceholder}
+              aria-label={identifierPlaceholder}
+              id="username"
+              type="text"
+              value={identifier}
+              onChange={(e) => setIdentifier(e.target.value)}
+              disabled={isSubmitting}
+              className="border-3 bg-white py-6 pl-12 pr-4 font-body text-base font-bold"
+            />
           </div>
 
-          {/* Login Form */}
-          <form
-            onSubmit={handleLogin}
-            className="w-full flex flex-col gap-6"
-          >
-            <div className="flex flex-col gap-2">
-              <h2 className="text-2xl font-bold font-body text-foreground text-center">
-                {heading}
-              </h2>
-            </div>
-
-            {/* Identifier Input */}
-            <div className="space-y-2">
-              <div className="relative">
-                <User
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
-                />
-
-                <Input
-                  placeholder={identifierPlaceholder}
-                  aria-label={identifierPlaceholder}
-                  id="username"
-                  type="text"
-                  value={identifier}
-                  onChange={(e) => setIdentifier(e.target.value)}
-                  disabled={isSubmitting}
-                  className="py-6 pl-12 pr-4 border-3 font-body font-bold text-base"
-                />
-              </div>
-            </div>
-
-            {error && (
-              <p
-                className="text-center text-sm font-bold text-red-600"
-                role="alert"
-              >
-                {error}
-              </p>
-            )}
-
-            {/* Password Input */}
-            <div className="space-y-2">
-              <div className="relative">
-                <Lock
-                  aria-hidden="true"
-                  className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
-                />
-
-                <Input
-                  id="password"
-                  type={showPassword ? "text" : "password"}
-                  placeholder="Password"
-                  aria-label="Password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  disabled={isSubmitting}
-                  className="py-6 pl-12 pr-12 border-3 font-body font-bold text-lg"
-                />
-
-                <button
-                  type="button"
-                  onClick={() => setShowPassword((current) => !current)}
-                  aria-label={showPassword ? "Hide password" : "Show password"}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
-                >
-                  {showPassword ? (
-                    <EyeOff aria-hidden="true" className="size-5" />
-                  ) : (
-                    <Eye aria-hidden="true" className="size-5" />
-                  )}
-                </button>
-              </div>
-            </div>
-
-            {/* Login Button */}
-            <ElevatedButton
-              text={isSubmitting ? "LOGGING IN..." : "LOG IN"}
-              variant="primary"
-              size="lg"
-              className="w-full"
-              disabled={isSubmitting}
-              type="submit"
+          <div className="relative">
+            <Lock
+              aria-hidden="true"
+              className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted-foreground"
             />
-          </form>
+            <Input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              placeholder="Password"
+              aria-label="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              disabled={isSubmitting}
+              className="border-3 bg-white py-6 pl-12 pr-12 font-body text-lg font-bold"
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword((current) => !current)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-muted-foreground transition-colors hover:text-foreground"
+            >
+              {showPassword ? (
+                <EyeOff aria-hidden="true" className="size-5" />
+              ) : (
+                <Eye aria-hidden="true" className="size-5" />
+              )}
+            </button>
+          </div>
 
-          {footer}
-        </div>
+          {error && (
+            <p className="text-center text-sm font-bold text-red-600" role="alert">
+              {error}
+            </p>
+          )}
+
+          <ElevatedButton
+            text={isSubmitting ? "LOGGING IN..." : "LOG IN"}
+            variant="primary"
+            size="lg"
+            className="w-full"
+            disabled={isSubmitting}
+            type="submit"
+          />
+        </form>
+
+        {footer}
       </div>
+
+      <div aria-hidden="true" className="h-16 bg-[#E8B878] shadow-[inset_0_6px_0_#F2CC94]" />
     </div>
   );
 };
