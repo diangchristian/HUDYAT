@@ -18,7 +18,7 @@ export default defineConfig(({ mode }) => ({
     tailwindcss(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['favicon.svg', 'sounds/correct.mp3', 'sounds/wrong.mp3'],
+      includeAssets: ['favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png', 'sounds/correct.mp3', 'sounds/wrong.mp3'],
       manifest: {
         name: 'HUDYAT - FSL Learning',
         short_name: 'HUDYAT',
@@ -39,7 +39,8 @@ export default defineConfig(({ mode }) => ({
             type: 'image/png',
           },
           {
-            src: '/icons/pwa-512x512.png',
+            // Full-bleed gold with the hand inside the safe zone, so Android's circle/squircle crop keeps it whole.
+            src: '/icons/pwa-maskable-512x512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',
