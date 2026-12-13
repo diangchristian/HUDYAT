@@ -1,0 +1,33 @@
+/* Landing page motion: paper cut-outs swinging on strings, the worlds marquee. */
+@keyframes hp-swing { 0%,100% { transform: rotate(-3deg) } 50% { transform: rotate(3deg) } }
+@keyframes hp-marquee { to { transform: translateX(-50%) } }
+.hp-swing { transform-origin: 50% 0 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hp-swing { animation: hp-swing 4s ease-in-out infinite }
+  .hp-marquee { animation: hp-marquee 40s linear infinite }
+  .hp-marquee:hover { animation-play-state: paused }
+}
+
+/* Scroll reveal: `data-reveal` waits hidden until the
+   observer adds `data-shown`; `--d` staggers. Reduced motion shows everything at once. */
+@keyframes hp-r-up { from { opacity: 0; transform: translateY(28px) } to { opacity: 1; transform: none } }
+@keyframes hp-r-pop { 0% { opacity: 0; transform: scale(.6) } 65% { opacity: 1; transform: scale(1.06) } 100% { opacity: 1; transform: none } }
+@keyframes hp-r-left { 0% { opacity: 0; transform: translateX(-90px) rotate(-10deg) } 65% { opacity: 1; transform: translateX(8px) rotate(3deg) } 100% { opacity: 1; transform: none } }
+@keyframes hp-r-right { 0% { opacity: 0; transform: translateX(90px) rotate(10deg) } 65% { opacity: 1; transform: translateX(-8px) rotate(-3deg) } 100% { opacity: 1; transform: none } }
+@keyframes hp-r-drop { 0% { opacity: 0; transform: translateY(-140px) } 60% { opacity: 1; transform: translateY(10px) } 80% { transform: translateY(-4px) } 100% { opacity: 1; transform: none } }
+@keyframes hp-r-fly { 0% { opacity: 0; transform: translate(-70vw, 60px) rotate(-14deg) } 55% { opacity: 1; transform: translate(14px, -22px) rotate(6deg) } 100% { opacity: 1; transform: none } }
+@keyframes hp-r-rise { 0% { opacity: 0; transform: translateY(70px) scale(.5) } 70% { opacity: 1; transform: translateY(-6px) scale(1.05) } 100% { opacity: 1; transform: none } }
+@keyframes hp-r-ride { 0% { opacity: 0; transform: translateX(60vw) } 20% { opacity: 1 } 85% { transform: translateX(-10px) } 100% { opacity: 1; transform: none } }
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-shown]) { opacity: 0 }
+  [data-reveal][data-shown] { animation: hp-r-up .7s cubic-bezier(.22,1,.36,1) var(--d, 0s) both }
+  [data-reveal="pop"][data-shown] { animation-name: hp-r-pop; animation-duration: .75s }
+  [data-reveal="left"][data-shown] { animation-name: hp-r-left; animation-duration: .9s }
+  [data-reveal="right"][data-shown] { animation-name: hp-r-right; animation-duration: .9s }
+  [data-reveal="drop"][data-shown] { animation-name: hp-r-drop; animation-duration: 1s }
+  [data-reveal="fly"][data-shown] { animation-name: hp-r-fly; animation-duration: 1.6s; animation-timing-function: ease-out }
+  [data-reveal="rise"][data-shown] { animation-name: hp-r-rise; animation-duration: 1s }
+  [data-reveal="ride"][data-shown] { animation-name: hp-r-ride; animation-duration: 1.5s; animation-timing-function: cubic-bezier(.2,.8,.3,1) }
+}
