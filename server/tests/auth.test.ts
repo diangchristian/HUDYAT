@@ -31,6 +31,30 @@ test("public registration no longer exists", async () => {
   assert.equal(status, 404);
 });
 
+test("anyone can sign up as a learner and is logged in straight away", async () => {
+  const username = ctx.unique("signup");
+  const { status, data } = await ctx.request("POST", "/api/auth/signup", {
+    body: { fullName: "Survey Respondent", username, password: PASSWORD, role: "ADMIN" },
+  });
+
+  assert.equal(status, 201);
+  assert.equal(data.user.role, "LEARNER"); // a `role` in the body is ignored
+  assert.equal(data.user.fullName, "Survey Respondent");
+
+  const me = await ctx.request("GET", "/api/auth/me", { token: data.token });
+  assert.equal(me.status, 200);
+
+  const again = await ctx.request("POST", "/api/auth/signup", {
+    body: { fullName: "Someone Else", username, password: PASSWORD },
+  });
+  assert.equal(again.status, 409);
+
+  const weak = await ctx.request("POST", "/api/auth/signup", {
+    body: { fullName: "Short", username: ctx.unique("signup"), password: "short" },
+  });
+  assert.equal(weak.status, 400);
+});
+
 test("an admin can log in through the admin portal", async () => {
   const { response, user } = await logIn("ADMIN");
 

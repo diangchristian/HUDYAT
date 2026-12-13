@@ -67,7 +67,8 @@ const findAccount = async (role: UserRole, id: string) => {
 
 /* ---------- Learners ---------- */
 
-export const createLearner = async (actorId: string, input: unknown) => {
+/** `actorId` is the teacher creating the account, or null when a learner signs up themselves. */
+export const createLearner = async (actorId: string | null, input: unknown) => {
   const values = parseInput(learnerInput, input);
   const hashedPassword = await hash(values.password);
 
@@ -82,7 +83,7 @@ export const createLearner = async (actorId: string, input: unknown) => {
         },
       });
 
-      await recordAudit(tx, actorId, "ACCOUNT_CREATED", "USER", user.id, user.username);
+      await recordAudit(tx, actorId ?? user.id, "ACCOUNT_CREATED", "USER", user.id, user.username);
 
       return { id: user.id, username: user.username, fullName: values.fullName };
     })

@@ -10,7 +10,7 @@ import { ArrowLeft, ArrowRight, House, LayoutGrid, RotateCcw, Star } from "lucid
 import { useNavigate, useParams } from "react-router";
 
 import { CATEGORIES } from "@/components/common/categories.constants";
-import { LessonCharacter } from "@/components/common/learn-card/characters";
+import { ClassicLessonCharacter as LessonCharacter } from "@/components/common/learn-card/characters-classic";
 import PracticeCamera from "@/components/common/practice-camera";
 import SessionHeader from "@/components/common/session-header";
 import ElevatedButton from "@/components/ui/elavated-button";
@@ -196,8 +196,8 @@ function PracticeSession({ title, prompts }: { title: string; prompts: LessonPro
                   <HowCard key={prompt.label} prompt={prompt} fill />
                 </div>
               </div>
-              <div className="rounded-3xl border-4 border-[#E11D48] bg-white p-1.5 shadow-[0_6px_0_#0000001a] max-md:min-h-0 sm:p-2.5">
-                {/* bare: the red card is the only frame, no second frame inside it. */}
+              <div className="rounded-3xl border-4 border-[#7C3AED] bg-white p-1.5 shadow-[0_6px_0_#0000001a] max-md:min-h-0 sm:p-2.5">
+                {/* bare: the Try-coloured card is the only frame, no second frame inside it. */}
                 <PracticeCamera category={categorySlug(title)} targetLabel={prompt.modelClass} onCorrect={correct} fillOnPhone bare />
               </div>
             </div>

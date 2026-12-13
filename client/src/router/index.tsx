@@ -1,42 +1,11 @@
 import { createBrowserRouter, Navigate } from "react-router";
 
-import StudentPageLayout from "@/layouts/StudentPageLayout";
-import NoSidebarLayout from "@/layouts/NoSidebarLayout";
-import TeacherPageLayout from "@/layouts/TeacherPageLayout";
-import AdminPageLayout from "@/layouts/AdminPageLayout";
+import HomePage from "@/pages/HomePage";
 import { RequireGuest, RequireRole } from "./route-guards";
 
-import HomePage from "@/pages/HomePage";
-import LoginPage from "@/pages/auth/LoginPage";
-import TeacherLoginPage from "@/pages/auth/TeacherLoginPage";
-import AdminLoginPage from "@/pages/auth/AdminLoginPage";
-
-import StudentHomePage from "@/pages/student/StudentHomePage";
-import LearnPage from "@/pages/student/LearnPage";
-import CategoryLearnPage from "@/pages/student/CategoryLearnPage";
-import PracticePage from "@/pages/student/PracticePage";
-import CategoryPracticePage from "@/pages/student/CategoryPracticePage";
-import MyProgressPage from "@/pages/student/MyProgressPage";
-import AssessmentPage from "@/pages/student/AssessmentPage";
-import AssessmentResultPage from "@/pages/student/AssessmentResultPage";
-import TakeAssessmentPage from "@/pages/student/TakeAssessmentPage";
-import SignTestPage from "@/pages/student/SignTestPage";
-import SettingsPage from "@/pages/student/SettingsPage";
-
-import TeacherDashboardPage from "@/pages/teacher/TeacherDashboardPage";
-import LessonsPage from "@/pages/teacher/LessonsPage";
-import LessonEditorPage from "@/pages/teacher/LessonEditorPage";
-import QuizzesPage from "@/pages/teacher/QuizzesPage";
-import QuizEditorPage from "@/pages/teacher/QuizEditorPage";
-import StudentsPage from "@/pages/teacher/StudentsPage";
-import StudentDetailPage from "@/pages/teacher/StudentDetailPage";
-import TeacherSettingsPage from "@/pages/teacher/TeacherSettingsPage";
-
-import AdminOverviewPage from "@/pages/admin/AdminOverviewPage";
-import AdminTeachersPage from "@/pages/admin/AdminTeachersPage";
-import AdminLearnersPage from "@/pages/admin/AdminLearnersPage";
-import AdminActivityPage from "@/pages/admin/AdminActivityPage";
-import AdminSettingsPage from "@/pages/admin/AdminSettingsPage";
+// The landing page ships in the first download; every other page and layout is fetched
+// when it's first opened, so visitors to / don't download the whole app.
+const page = (load: () => Promise<{ default: React.ComponentType }>) => async () => ({ Component: (await load()).default });
 
 export const router = createBrowserRouter([
   // =========================
@@ -51,15 +20,19 @@ export const router = createBrowserRouter([
       },
       {
         path: "/login",
-        element: <LoginPage />,
+        lazy: page(() => import("@/pages/auth/LoginPage")),
+      },
+      {
+        path: "/signup",
+        lazy: page(() => import("@/pages/auth/SignupPage")),
       },
       {
         path: "/teacher/login",
-        element: <TeacherLoginPage />,
+        lazy: page(() => import("@/pages/auth/TeacherLoginPage")),
       },
       {
         path: "/admin/login",
-        element: <AdminLoginPage />,
+        lazy: page(() => import("@/pages/auth/AdminLoginPage")),
       },
     ],
   },
@@ -71,35 +44,35 @@ export const router = createBrowserRouter([
     element: <RequireRole allowedRoles={["LEARNER"]} />,
     children: [
       {
-        element: <StudentPageLayout />,
+        lazy: page(() => import("@/layouts/StudentPageLayout")),
         children: [
           {
             path: "/student/home",
-            element: <StudentHomePage />,
+            lazy: page(() => import("@/pages/student/StudentHomePage")),
           },
           {
             path: "/student/learn",
-            element: <LearnPage />,
+            lazy: page(() => import("@/pages/student/LearnPage")),
           },
           {
             path: "/student/progress",
-            element: <MyProgressPage />,
+            lazy: page(() => import("@/pages/student/MyProgressPage")),
           },
           {
             path: "/student/practice",
-            element: <PracticePage />,
+            lazy: page(() => import("@/pages/student/PracticePage")),
           },
           {
             path: "/student/assessment",
-            element: <AssessmentPage />,
+            lazy: page(() => import("@/pages/student/AssessmentPage")),
           },
           {
             path: "/student/assessment/result",
-            element: <AssessmentResultPage />,
+            lazy: page(() => import("@/pages/student/AssessmentResultPage")),
           },
           {
             path: "/student/settings",
-            element: <SettingsPage />,
+            lazy: page(() => import("@/pages/student/SettingsPage")),
           },
         ],
       },
@@ -108,23 +81,23 @@ export const router = createBrowserRouter([
       // STUDENT FULL-SCREEN ROUTES
       // =========================
       {
-        element: <NoSidebarLayout />,
+        lazy: page(() => import("@/layouts/NoSidebarLayout")),
         children: [
           {
             path: "/student/assessment/:categoryId",
-            element: <TakeAssessmentPage />,
+            lazy: page(() => import("@/pages/student/TakeAssessmentPage")),
           },
           {
             path: "/student/assessment/:categoryId/sign-test",
-            element: <SignTestPage />,
+            lazy: page(() => import("@/pages/student/SignTestPage")),
           },
           {
             path: "/student/learn/:categoryId",
-            element: <CategoryLearnPage />,
+            lazy: page(() => import("@/pages/student/CategoryLearnPage")),
           },
           {
             path: "/student/practice/:categoryId",
-            element: <CategoryPracticePage />,
+            lazy: page(() => import("@/pages/student/CategoryPracticePage")),
           },
         ],
       },
@@ -140,7 +113,7 @@ export const router = createBrowserRouter([
     ),
     children: [
       {
-        element: <TeacherPageLayout />,
+        lazy: page(() => import("@/layouts/TeacherPageLayout")),
         children: [
           {
             path: "/teacher",
@@ -148,35 +121,35 @@ export const router = createBrowserRouter([
           },
           {
             path: "/teacher/dashboard",
-            element: <TeacherDashboardPage />,
+            lazy: page(() => import("@/pages/teacher/TeacherDashboardPage")),
           },
           {
             path: "/teacher/lessons",
-            element: <LessonsPage />,
+            lazy: page(() => import("@/pages/teacher/LessonsPage")),
           },
           {
             path: "/teacher/lessons/:categoryId",
-            element: <LessonEditorPage />,
+            lazy: page(() => import("@/pages/teacher/LessonEditorPage")),
           },
           {
             path: "/teacher/quizzes",
-            element: <QuizzesPage />,
+            lazy: page(() => import("@/pages/teacher/QuizzesPage")),
           },
           {
             path: "/teacher/quizzes/:categoryId",
-            element: <QuizEditorPage />,
+            lazy: page(() => import("@/pages/teacher/QuizEditorPage")),
           },
           {
             path: "/teacher/students",
-            element: <StudentsPage />,
+            lazy: page(() => import("@/pages/teacher/StudentsPage")),
           },
           {
             path: "/teacher/students/:learnerId",
-            element: <StudentDetailPage />,
+            lazy: page(() => import("@/pages/teacher/StudentDetailPage")),
           },
           {
             path: "/teacher/settings",
-            element: <TeacherSettingsPage />,
+            lazy: page(() => import("@/pages/teacher/TeacherSettingsPage")),
           },
         ],
       },
@@ -190,7 +163,7 @@ export const router = createBrowserRouter([
     element: <RequireRole allowedRoles={["ADMIN"]} loginPath="/admin/login" />,
     children: [
       {
-        element: <AdminPageLayout />,
+        lazy: page(() => import("@/layouts/AdminPageLayout")),
         children: [
           {
             path: "/admin",
@@ -198,23 +171,23 @@ export const router = createBrowserRouter([
           },
           {
             path: "/admin/overview",
-            element: <AdminOverviewPage />,
+            lazy: page(() => import("@/pages/admin/AdminOverviewPage")),
           },
           {
             path: "/admin/teachers",
-            element: <AdminTeachersPage />,
+            lazy: page(() => import("@/pages/admin/AdminTeachersPage")),
           },
           {
             path: "/admin/learners",
-            element: <AdminLearnersPage />,
+            lazy: page(() => import("@/pages/admin/AdminLearnersPage")),
           },
           {
             path: "/admin/activity",
-            element: <AdminActivityPage />,
+            lazy: page(() => import("@/pages/admin/AdminActivityPage")),
           },
           {
             path: "/admin/settings",
-            element: <AdminSettingsPage />,
+            lazy: page(() => import("@/pages/admin/AdminSettingsPage")),
           },
         ],
       },

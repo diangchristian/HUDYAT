@@ -95,7 +95,9 @@ mounted in `src/app.ts` at `/api/<feature>`; `src/index.ts` only starts the serv
   `/teacher/login` and `/admin/login` each accept only their own role (all go through
   `authenticate()` in `auth.controller.ts`). `PATCH /me` updates `LearnerProfile` or
   `TeacherProfile` depending on role.
-- **Accounts are issued, not self-registered**: there is no public registration.
+- **Accounts are issued, except learner sign-up**: `POST /api/auth/signup` (client
+  `/signup`) lets anyone create a learner account, added for the survey deployment;
+  it logs the new account in and its audit entry names the learner as the actor.
   Admins create teachers (temporary password, must be changed at next login) and
   teachers create learners (teacher-set password, no forced change, no email). Admins
   and teachers deactivate rather than delete, since deleting cascades to a learner's

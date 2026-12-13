@@ -14,7 +14,7 @@ import { useState } from "react";
 import { Hand } from "lucide-react";
 
 import type { CategoryColor } from "@/components/common/categories.constants";
-import { LessonCharacter } from "@/components/common/learn-card/characters";
+import { ClassicLessonCharacter as LessonCharacter } from "@/components/common/learn-card/characters-classic";
 import LessonStage from "@/components/common/learn-card/lesson-stage";
 import { signWhenToUseText } from "@/lib/lesson-text";
 import { cn } from "@/lib/utils";
@@ -28,10 +28,6 @@ export const WHEN_VARIANTS = [
 ];
 export type WhenVariant = "when-chat" | "when-split" | "when-reveal";
 export const isWhenVariant = (v: string | null): v is WhenVariant => WHEN_VARIANTS.some((item) => item.key === v);
-
-// Cloudinary serves a still frame of a video at /so_<seconds>/ with an image extension.
-export const videoFrameUrl = (videoUrl?: string | null) =>
-  videoUrl?.includes("/video/upload/") ? videoUrl.replace("/video/upload/", "/video/upload/so_1/").replace(/\.\w+$/, ".jpg") : undefined;
 
 type Time = "morning" | "afternoon" | "evening";
 type Place = "school" | "home" | "outside";

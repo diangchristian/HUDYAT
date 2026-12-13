@@ -65,8 +65,11 @@ function CorrectSign({ answer, large = false }: { answer?: Answer; large?: boole
   );
 }
 
-/** Fills the question card right after checking; tap or wait and the answers show underneath. */
-export function FeedbackOverlay({ isCorrect, correctAnswer, streak }: { isCorrect: boolean; correctAnswer?: Answer; streak: number }) {
+/**
+ * Fills the question card right after checking; tap or wait and the answers show underneath.
+ * Also covers the camera after a recognised or wrong sign; `compact` shrinks the content for that smaller box.
+ */
+export function FeedbackOverlay({ isCorrect, correctAnswer, streak = 0, compact = false }: { isCorrect: boolean; correctAnswer?: Answer; streak?: number; compact?: boolean }) {
   const [visible, setVisible] = useState(true);
   useEffect(() => {
     // Wrong stays longer: the child needs time to study the right sign.
@@ -89,24 +92,26 @@ export function FeedbackOverlay({ isCorrect, correctAnswer, streak }: { isCorrec
           {Array.from({ length: 40 }, (_, i) => (
             <span key={i} aria-hidden="true" className={`absolute top-0 motion-reduce:hidden ${i % 2 ? "size-3 rounded-full" : "h-4 w-2 rounded-sm"}`} style={{ left: `${1 + i * 2.5}%`, background: CONFETTI_COLORS[i % 4], animation: `feedback-confetti ${1.3 + (i % 4) * .2}s ease-in ${(i % 8) * 80}ms both` }} />
           ))}
-          <CorrectBadge />
-          <span role="status" className="relative z-10 text-5xl font-extrabold drop-shadow-md motion-safe:animate-[feedback-pop_.45s_ease-out_.15s_both] sm:text-6xl">Correct!</span>
-          {/* The sign they got right, so the win also reinforces what it looks like. */}
-          <span className="relative z-10 flex w-full flex-col items-center [&_img]:max-h-[18dvh]"><CorrectSign answer={correctAnswer} large /></span>
-          <span className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-1.5 text-xl font-bold text-green-800">
-            <Star aria-hidden="true" className="size-6 fill-hudyat-gold text-hudyat-gold" />
-            {streak >= 2 ? `${streak} in a row!` : "Great job!"}
+          <span className={`relative z-10 flex flex-col items-center gap-4 ${compact ? "scale-[.5]" : ""}`}>
+            <CorrectBadge />
+            <span role="status" className="relative z-10 text-5xl font-extrabold drop-shadow-md motion-safe:animate-[feedback-pop_.45s_ease-out_.15s_both] sm:text-6xl">Correct!</span>
+            {/* The sign they got right, so the win also reinforces what it looks like. */}
+            <span className="relative z-10 flex w-full flex-col items-center [&_img]:max-h-[18dvh]"><CorrectSign answer={correctAnswer} large /></span>
+            <span className="relative z-10 inline-flex items-center gap-2 rounded-full bg-white px-5 py-1.5 text-xl font-bold text-green-800">
+              <Star aria-hidden="true" className="size-6 fill-hudyat-gold text-hudyat-gold" />
+              {streak >= 2 ? `${streak} in a row!` : "Great job!"}
+            </span>
           </span>
         </>
       ) : (
-        <>
+        <span className={`flex flex-col items-center gap-4 ${compact ? "scale-[.5]" : ""}`}>
           <span className="flex size-20 items-center justify-center rounded-full bg-white text-[#d95849] motion-safe:animate-[feedback-pop_.4s_ease-out]">
             <X aria-hidden="true" className="size-14" strokeWidth={4} />
           </span>
           <span role="status" className="text-4xl font-extrabold sm:text-5xl">Not quite</span>
           <span className="text-xl">This is the right sign:</span>
           <CorrectSign answer={correctAnswer} large />
-        </>
+        </span>
       )}
     </button>
   );

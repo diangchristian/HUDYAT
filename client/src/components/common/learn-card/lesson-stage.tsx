@@ -6,7 +6,8 @@
 import type { CategoryColor } from "@/components/common/categories.constants";
 import { cn } from "@/lib/utils";
 
-import { LessonCharacter, PALETTE } from "./characters";
+import { PALETTE } from "./characters";
+import { ClassicLessonCharacter as LessonCharacter } from "./characters-classic";
 import { WorldStage } from "./worlds";
 import "./learn-card.css";
 

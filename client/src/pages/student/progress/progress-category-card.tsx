@@ -3,7 +3,8 @@ import { CheckCircle2, Circle, PlayCircle } from "lucide-react";
 import type { ProgressCategory } from "@/api/progress-api";
 import { CATEGORIES } from "@/components/common/categories.constants";
 import StatusBadge from "@/components/common/status-badge";
-import { LessonCharacter, PALETTE } from "@/components/common/learn-card/characters";
+import { PALETTE } from "@/components/common/learn-card/characters";
+import { ClassicLessonCharacter as LessonCharacter } from "@/components/common/learn-card/characters-classic";
 import { WorldStage } from "@/components/common/learn-card/worlds";
 import "@/components/common/learn-card/learn-card.css";
 

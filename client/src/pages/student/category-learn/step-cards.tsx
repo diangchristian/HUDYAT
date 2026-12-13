@@ -4,23 +4,23 @@
  *   Meaning     → notebook word card, sign photo taped on, tap-a-word reading aid
  *   When to Use → comic panel, the lesson character says it in a speech bubble
  *   How to Sign → TV frame with big Again / Slow buttons
- *   Try         → practice camera with a "Copy this" photo pinned on
+ *   Try         → practice camera with a "Copy this" photo pinned on; tap it to see it big
  * The sign's name is highlighted wherever it appears in the text.
  */
-import { useRef, useState } from "react";
-import { RotateCcw, Snail } from "lucide-react";
+import { useState } from "react";
 
 import type { LessonStep } from "@/api/learning-api";
 import type { CategoryColor } from "@/components/common/categories.constants";
-import { LessonCharacter } from "@/components/common/learn-card/characters";
-import PracticeCamera from "@/components/common/practice-camera";
+import { ClassicLessonCharacter as LessonCharacter } from "@/components/common/learn-card/characters-classic";
 import ReferenceMedia from "@/components/common/reference-media";
 import LessonPicture from "@/components/common/lesson-picture";
 import { pictureKey, readingParts, signMeaningText, signWhenToUseText, type Pictures } from "@/lib/lesson-text";
-import { categorySlug } from "@/lib/practice";
 import { cn } from "@/lib/utils";
 
 import type { LessonPrompt } from "./learn-session";
+import TryCard from "./try-card";
+import { useReferenceVideo } from "./use-reference-video";
+import VideoButtons from "./video-buttons";
 import { WhenToUsePrototype, type WhenVariant } from "./when-to-use-prototype";
 
 // PROTOTYPE, delete me: whenVariant swaps the When to Use card.
@@ -113,27 +113,13 @@ function ContextCard({ prompt, title, color, whenVariant }: CardProps) {
 
 // fill: fill the parent's height (video shrinks to fit, buttons stay), so it can sit beside or under a camera at the same height (practice page).
 export function HowCard({ prompt, fill = false }: Pick<CardProps, "prompt"> & { fill?: boolean }) {
-  const video = useRef<HTMLVideoElement>(null);
-  const [slow, setSlow] = useState(false);
-  const again = () => {
-    if (!video.current) return;
-    video.current.currentTime = 0;
-    void video.current.play();
-  };
-  const toggleSlow = () => {
-    setSlow(!slow);
-    if (video.current) video.current.playbackRate = slow ? 1 : 0.5;
-  };
-  const control = cn(
-    "flex min-h-14 flex-1 items-center justify-center gap-2 rounded-2xl border-b-4 text-lg font-black active:translate-y-0.5 active:border-b-2",
-    fill && "max-md:min-h-11 max-md:text-base",
-  );
+  const controls = useReferenceVideo();
   return (
     <div className={cn("rounded-[2rem] border-4 border-[#059669] bg-[#064E3B] p-2.5 pb-3 shadow-[0_6px_0_#0000001a]", fill && "flex h-full flex-col max-md:rounded-3xl max-md:p-1.5 max-md:pb-2")}>
       <div className={cn("overflow-hidden rounded-3xl bg-black", fill && "min-h-0 flex-1")}>
         <ReferenceMedia
           key={prompt.label}
-          videoRef={video}
+          videoRef={controls.video}
           videoUrl={prompt.referenceVideoUrl}
           imageUrl={prompt.referenceImageUrl}
           label={prompt.label}
@@ -174,7 +160,6 @@ function TryCard({ prompt, title, onCorrect }: CardProps) {
           <figcaption className="mt-0.5 text-xs font-black text-[#E11D48] uppercase">Copy this</figcaption>
         </figure>
       )}
-      <PracticeCamera category={categorySlug(title)} targetLabel={prompt.modelClass} onCorrect={onCorrect} bare />
     </div>
   );
 }

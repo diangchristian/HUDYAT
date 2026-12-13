@@ -1,10 +1,11 @@
-/* eslint-disable react-refresh/only-export-components -- PALETTE is shared with the card */
+/* eslint-disable react-refresh/only-export-components -- PALETTE is shared with the cards and worlds */
 /*
- * Living lesson characters for the Learn page cards: flat fills with a
- * bottom-right shade rim, eyes that blink and glance around, idle motion.
- * Hover (on the `.group` card) → hop + happy ^^ eyes + open mouth.
- * `asleep` → closed eyes, floating Zs, no idle motion (locked lessons).
- * Motion lives in learn-card.css.
+ * Lesson characters ("buddies"): outlined flat bodies with a shade rim, big
+ * googly eyes that blink and glance around, blush, an open smile, arms (raised
+ * ones wave), feet, and a prop per lesson. Hover (on a `.group` ancestor) → hop
+ * + happy ^^ eyes. `asleep` → closed eyes, floating Zs, greyed out (locked
+ * lessons). Motion lives in learn-card.css. The previous characters are kept
+ * in ./characters-classic.tsx.
  */
 import { useId } from "react";
 
@@ -19,237 +20,291 @@ export const PALETTE: Record<CategoryColor, { main: string; light: string; dark:
   red: { main: "#F87171", light: "#FEE2E2", dark: "#B91C1C" },
 };
 
-const PUPIL = "#3C3C3C";
-const SKIN = { main: "#FFC89E", dark: "#D9895A" };
-const GOLD = { main: "#FFC145", dark: "#C98A00" };
-const SKY = { main: "#1CB0F6", dark: "#1480B3" };
-const PINK = { main: "#FF86D0", dark: "#C2549A" };
-const HAIR = { main: "#5B3A29", dark: "#3E2619" };
+// Drawn around (0,0). Shared with the Family world.
+export const HEART_D = "M0 -3 c-3 -4.5 -10 -1.5 -6.5 4 L0 7 l6.5 -6 c3.5 -5.5 -3.5 -8.5 -6.5 -4z";
 
-// Rounded-rect as a path, so shapes can be merged into one body `d`.
+type Tone = { main: string; light: string; dark: string };
+const INK = "#2B2B2B";
+const GOLD: Tone = { main: "#FFC145", light: "#FFF1CC", dark: "#B7791F" };
+const PINK: Tone = { main: "#FF86D0", light: "#FFE0F3", dark: "#B83E8A" };
+const SKY: Tone = { main: "#38BDF8", light: "#E0F2FE", dark: "#0369A1" };
+const RED: Tone = { main: "#FF6B5B", light: "#FFE1DC", dark: "#B42318" };
+const PAPER: Tone = { main: "#FFFFFF", light: "#F4F4F5", dark: "#9CA3AF" };
+
 const rr = (x: number, y: number, w: number, h: number, r: number) =>
   `M${x + r} ${y}h${w - 2 * r}a${r} ${r} 0 0 1 ${r} ${r}v${h - 2 * r}a${r} ${r} 0 0 1 -${r} ${r}h-${w - 2 * r}a${r} ${r} 0 0 1 -${r} -${r}v-${h - 2 * r}a${r} ${r} 0 0 1 ${r} -${r}z`;
 
-type Tone = { main: string; dark: string };
+const BLOB = "M60 26 C84 26 94 46 94 66 C94 88 80 98 60 98 C40 98 26 88 26 66 C26 46 36 26 60 26z";
 
-// Flat body + shade rim: dark copy under, main copy nudged up-left, both clipped to the shape.
+// Outlined, shaded body: fill, bottom-right shade, top-left shine, then the outline on top.
 function Body({ d, tone, children }: { d: string; tone: Tone; children?: React.ReactNode }) {
-  const id = `lc${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
+  const id = `bd${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   return (
     <g>
       <clipPath id={id}>
         <path d={d} />
       </clipPath>
       <g clipPath={`url(#${id})`}>
-        <path d={d} fill={tone.dark} />
-        <path d={d} fill={tone.main} transform="translate(-3 -4)" />
+        <path d={d} fill={tone.dark} opacity={0.45} />
+        <path d={d} fill={tone.main} transform="translate(-4 -5)" />
         {children}
       </g>
+      <path d={d} fill="none" stroke={tone.dark} strokeWidth={3.2} strokeLinejoin="round" />
     </g>
   );
 }
 
-function Face({ x, y, s = 1, asleep }: { x: number; y: number; s?: number; asleep?: boolean }) {
+function Face({ x, y, s = 1 }: { x: number; y: number; s?: number }) {
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
-      {asleep ? (
-        <path d="M-12 0 q4 4 8 0 M4 0 q4 4 8 0" fill="none" stroke={PUPIL} strokeWidth={2.5} strokeLinecap="round" />
-      ) : (
-        <>
-          <g className="lc-eyes">
-            <g className="lc-blink">
-              <ellipse cx={-8} cy={0} rx={6.5} ry={7.5} fill="#fff" />
-              <ellipse cx={8} cy={0} rx={6.5} ry={7.5} fill="#fff" />
-              <g className="lc-look">
-                <circle cx={-7} cy={1} r={3.6} fill={PUPIL} />
-                <circle cx={9} cy={1} r={3.6} fill={PUPIL} />
-                <circle cx={-6} cy={-0.5} r={1.2} fill="#fff" />
-                <circle cx={10} cy={-0.5} r={1.2} fill="#fff" />
-              </g>
-            </g>
+      <g className="lc-eyes">
+        <g className="lc-blink">
+          <ellipse cx={-9.5} cy={0} rx={8.5} ry={9.5} fill="#fff" stroke={INK} strokeWidth={2} />
+          <ellipse cx={9.5} cy={0} rx={8.5} ry={9.5} fill="#fff" stroke={INK} strokeWidth={2} />
+          <g className="lc-look">
+            <circle cx={-8} cy={1.5} r={4.6} fill={INK} />
+            <circle cx={11} cy={1.5} r={4.6} fill={INK} />
+            <circle cx={-6.5} cy={-0.5} r={1.7} fill="#fff" />
+            <circle cx={12.5} cy={-0.5} r={1.7} fill="#fff" />
           </g>
-          <path className="lc-happy" d="M-13 2 q5 -8 10 0 M3 2 q5 -8 10 0" fill="none" stroke={PUPIL} strokeWidth={3} strokeLinecap="round" />
-        </>
-      )}
-      <path className="lc-smile" d="M-4 10 q4 4 8 0" fill="none" stroke={PUPIL} strokeWidth={2.5} strokeLinecap="round" />
-      {!asleep && <path className="lc-open" d="M-5 9 h10 a5 5 0 0 1 -10 0z" fill={PUPIL} />}
+        </g>
+      </g>
+      <path className="lc-shut" d="M-16 0 q6.5 7 13 0 M3 0 q6.5 7 13 0" fill="none" stroke={INK} strokeWidth={3.2} strokeLinecap="round" />
+      <path className="lc-happy" d="M-16 3 q6.5 -10 13 0 M3 3 q6.5 -10 13 0" fill="none" stroke={INK} strokeWidth={3.2} strokeLinecap="round" />
+      <ellipse cx={-17} cy={11} rx={4.5} ry={2.8} fill="#FF7A93" opacity={0.6} />
+      <ellipse cx={17} cy={11} rx={4.5} ry={2.8} fill="#FF7A93" opacity={0.6} />
+      <path d="M-7.5 10 h15 a7.5 8 0 0 1 -15 0z" fill="#7A1F2B" stroke={INK} strokeWidth={1.6} strokeLinejoin="round" />
+      <ellipse cx={0} cy={15.2} rx={4} ry={2.3} fill="#FF7A93" />
     </g>
   );
 }
 
-// Drawn around (0,0). Shared with the Family world.
-export const HEART_D = "M0 -3 c-3 -4.5 -10 -1.5 -6.5 4 L0 7 l6.5 -6 c3.5 -5.5 -3.5 -8.5 -6.5 -4z";
+// An arm from the shoulder; raised arms wave from the shoulder (bv-wave-l/-r set the pivot corner).
+function Arm({ x, y, side, up, still, tone }: { x: number; y: number; side: -1 | 1; up?: boolean; still?: boolean; tone: Tone }) {
+  const hx = x + side * (up ? 15 : 12);
+  const hy = y + (up ? -19 : 15);
+  const d = up ? `M${x} ${y} Q${x + side * 15} ${y} ${hx} ${hy}` : `M${x} ${y} Q${x + side * 10} ${y + 4} ${hx} ${hy}`;
+  return (
+    <g className={up && !still ? (side === 1 ? "bv-wave-r" : "bv-wave-l") : undefined}>
+      <path d={d} fill="none" stroke={tone.dark} strokeWidth={9.5} strokeLinecap="round" />
+      <path d={d} fill="none" stroke={tone.main} strokeWidth={5.5} strokeLinecap="round" />
+      <circle cx={hx} cy={hy} r={6} fill={tone.main} stroke={tone.dark} strokeWidth={2.6} />
+      <circle cx={hx - side * 4.5} cy={hy - (up ? 1 : 3)} r={2.6} fill={tone.main} stroke={tone.dark} strokeWidth={2} />
+    </g>
+  );
+}
 
-// The outer <g> places it, leaving the path free to take the float animation's transform.
-const Heart = ({ x, y, s, delay }: { x: number; y: number; s: number; delay?: string }) => (
-  <g transform={`translate(${x} ${y}) scale(${s})`}>
-    <path className="lc-float" d={HEART_D} fill="#FF4B4B" style={{ animationDelay: delay }} />
+const Feet = ({ y, x = 60, gap = 12, tone }: { y: number; x?: number; gap?: number; tone: Tone }) => (
+  <g fill={tone.main} stroke={tone.dark} strokeWidth={2.8}>
+    <ellipse cx={x - gap} cy={y} rx={9} ry={5.5} />
+    <ellipse cx={x + gap} cy={y} rx={9} ry={5.5} />
   </g>
 );
 
-type Draw = (c: Tone, asleep: boolean) => React.ReactNode;
+const Belly = ({ cx, cy, rx, ry, tone }: { cx: number; cy: number; rx: number; ry: number; tone: Tone }) => (
+  <ellipse cx={cx} cy={cy} rx={rx} ry={ry} fill={tone.light} opacity={0.85} />
+);
 
-const tone = (color: CategoryColor): Tone => ({ main: PALETTE[color].main, dark: PALETTE[color].dark });
+// A round blob buddy, reused by Greetings and the Family trio.
+function Blob({ tone, wave = "r", hat }: { tone: Tone; wave?: "l" | "r" | "both" | "none"; hat?: React.ReactNode }) {
+  return (
+    <>
+      <Feet y={100} tone={tone} />
+      <Body d={BLOB} tone={tone}>
+        <Belly cx={60} cy={88} rx={20} ry={11} tone={tone} />
+      </Body>
+      <Face x={60} y={60} />
+      <Arm x={29} y={70} side={-1} up={wave === "l" || wave === "both"} tone={tone} />
+      <Arm x={91} y={70} side={1} up={wave === "r" || wave === "both"} tone={tone} />
+      {hat}
+    </>
+  );
+}
 
-const CHARACTERS: Record<string, Draw> = {
-  Alphabet: (c, z) => (
+const Heart = ({ x, y, s, delay }: { x: number; y: number; s: number; delay: string }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <path className="lc-float" d={HEART_D} fill="#FF4B4B" stroke="#B42318" strokeWidth={1.2} style={{ animationDelay: delay }} />
+  </g>
+);
+
+type Draw = (c: Tone) => React.ReactNode;
+
+const BUDDIES: Record<string, Draw> = {
+  // Letter block in a backwards cap, "A" on the belly.
+  Alphabet: (c) => (
     <>
       <g className="lc-float" style={{ animationDelay: "-1s" }}>
-        <Body d={rr(52, 4, 22, 22, 6)} tone={GOLD} />
-        <text x={63} y={20.5} textAnchor="middle" fontSize={15} fontWeight={900} fill="#fff">A</text>
+        <Body d={rr(0, 50, 20, 20, 5)} tone={GOLD} />
+        <text x={10} y={64.5} textAnchor="middle" fontSize={13} fontWeight={900} fill="#fff" stroke={GOLD.dark} strokeWidth={0.8}>B</text>
       </g>
-      <g className="lc-idle">
-        <Body d={rr(10, 26, 50, 46, 12)} tone={c} />
-        <Face x={35} y={44} asleep={z} />
-      </g>
-    </>
-  ),
-  Numbers: (c, z) => (
-    <>
-      <path d="M40 60 q-6 6 0 10 q5 4 0 8" fill="none" stroke="#AFAFAF" strokeWidth={2} strokeLinecap="round" />
-      <g className="lc-sway">
-        <Body d="M40 6 C58 6 64 22 62 34 C60 48 50 58 40 58 C30 58 20 48 18 34 C16 22 22 6 40 6z M36 58 h8 l-4 5z" tone={c} />
-        <Face x={40} y={30} asleep={z} />
-      </g>
-      <g className="lc-float" style={{ animationDelay: "-.6s" }}>
-        <text x={68} y={22} textAnchor="middle" fontSize={16} fontWeight={900} fill={SKY.main}>1</text>
-        <text x={10} y={20} textAnchor="middle" fontSize={13} fontWeight={900} fill={PINK.main}>2</text>
-      </g>
-    </>
-  ),
-  Colors: (c, z) => (
-    <>
-      <ellipse cx={40} cy={72} rx={24} ry={5} fill={c.main} opacity={0.35} />
-      <g className="lc-idle">
-        <Body d="M40 6 C40 6 16 36 16 50 a24 24 0 0 0 48 0 C64 36 40 6 40 6z" tone={c} />
-        <Face x={40} y={50} asleep={z} />
-      </g>
-      <g className="lc-float">
-        <Body d="M10 14 c0 0 -6 8 -6 12 a6 6 0 0 0 12 0 c0 -4 -6 -12 -6 -12z" tone={SKY} />
-        <Body d="M70 26 c0 0 -5 7 -5 10 a5 5 0 0 0 10 0 c0 -3 -5 -10 -5 -10z" tone={PINK} />
-      </g>
-    </>
-  ),
-  Shapes: (c, z) => (
-    <>
-      <g className="lc-idle" style={{ animationDelay: "-.2s" }}>
-        <Body d="M40 4 L58 34 H22z" tone={GOLD} />
-        <Face x={40} y={25} s={0.5} asleep={z} />
-      </g>
-      <g className="lc-idle" style={{ animationDelay: "-.8s" }}>
-        <Body d="M6 54 a16 16 0 1 0 32 0 a16 16 0 1 0 -32 0z" tone={c} />
-        <Face x={22} y={54} s={0.65} asleep={z} />
-      </g>
-      <g className="lc-idle" style={{ animationDelay: "-1.4s" }}>
-        <Body d={rr(42, 40, 32, 32, 7)} tone={SKY} />
-        <Face x={58} y={55} s={0.65} asleep={z} />
-      </g>
-    </>
-  ),
-  Calendar: (c, z) => (
-    <g className="lc-idle">
-      <Body d={rr(12, 16, 56, 56, 12)} tone={{ main: "#FFFFFF", dark: "#D7D7D7" }}>
-        <rect x={0} y={0} width={80} height={32} fill={c.main} />
+      <Feet y={98} tone={c} />
+      <Body d={rr(28, 32, 64, 62, 18)} tone={c}>
+        <rect x={44} y={72} width={32} height={18} rx={8} fill={c.light} opacity={0.9} />
       </Body>
-      <rect x={24} y={8} width={7} height={16} rx={3.5} fill="#AFAFAF" />
-      <rect x={49} y={8} width={7} height={16} rx={3.5} fill="#AFAFAF" />
-      <Face x={40} y={50} asleep={z} />
-    </g>
-  ),
-  "WH Questions": (c, z) => (
-    <>
-      <g className={z ? undefined : "lc-tilt"}>
-        {/* Tail wound the same way as the bubble, so the overlap fills instead of cancelling (nonzero rule). */}
-        <Body d={`${rr(8, 18, 62, 44, 16)} M20 56 L36 58 L16 74z`} tone={c} />
-        <Face x={39} y={38} asleep={z} />
-      </g>
-      <text className="lc-float" x={70} y={16} textAnchor="middle" fontSize={20} fontWeight={900} fill={GOLD.main}>?</text>
+      <text x={60} y={87.5} textAnchor="middle" fontSize={14} fontWeight={900} fill={c.dark}>A</text>
+      <Face x={60} y={54} s={0.9} />
+      <Arm x={30} y={70} side={-1} tone={c} />
+      <Arm x={90} y={68} side={1} up tone={c} />
+      <path d="M38 38 q22 -26 46 -2z" fill={RED.main} stroke={RED.dark} strokeWidth={3} strokeLinejoin="round" />
+      <path d="M38 37 q-12 -2 -16 5 q10 3 18 -1z" fill={RED.main} stroke={RED.dark} strokeWidth={2.6} strokeLinejoin="round" />
+      <circle cx={61} cy={23} r={3} fill={RED.dark} />
     </>
   ),
-  "Word Concepts": (c, z) => (
+  // Balloon in a party hat, holding a "1" badge; floats instead of standing.
+  Numbers: (c) => (
     <>
-      <g className="lc-idle">
-        <rect x={20} y={14} width={44} height={56} rx={8} fill="#fff" stroke="#E5E5E5" strokeWidth={2} />
-        <Body d={rr(14, 12, 44, 58, 9)} tone={c} />
-        <rect x={14} y={12} width={8} height={58} rx={4} fill={c.dark} opacity={0.4} />
-        <Face x={38} y={38} s={0.9} asleep={z} />
+      <path d="M60 92 q-7 7 0 13 q6 5 0 11" fill="none" stroke="#9CA3AF" strokeWidth={2.2} strokeLinecap="round" />
+      <g className="lc-float">
+        <Body d="M60 22 C84 22 94 42 92 58 C90 76 76 88 60 88 C44 88 30 76 28 58 C26 42 36 22 60 22z M55 88 h10 l-5 6z" tone={c}>
+          <circle cx={60} cy={76} r={9} fill={c.light} opacity={0.9} />
+        </Body>
+        <text x={60} y={81} textAnchor="middle" fontSize={13} fontWeight={900} fill={c.dark}>1</text>
+        <Face x={60} y={48} s={0.9} />
+        <Arm x={31} y={60} side={-1} up tone={c} />
+        <Arm x={89} y={60} side={1} tone={c} />
+        <path d="M49 27 L60 3 L71 27z" fill={PINK.main} stroke={PINK.dark} strokeWidth={2.8} strokeLinejoin="round" />
+        <path d="M53 18 l10 4 M56 11 l7 3" stroke="#fff" strokeWidth={2.4} strokeLinecap="round" />
+        <circle cx={60} cy={3} r={4} fill={GOLD.main} stroke={GOLD.dark} strokeWidth={2} />
       </g>
+      <g className="lc-glyph" fontWeight={900} fontSize={16}>
+        <text x={104} y={30} fill={SKY.main} stroke={SKY.dark} strokeWidth={0.8}>2</text>
+        <text x={2} y={84} fill={PINK.main} stroke={PINK.dark} strokeWidth={0.8}>3</text>
+      </g>
+    </>
+  ),
+  // Round kid buddy waving hello, with a "Hi!" speech bubble and a hair curl.
+  Greetings: (c) => (
+    <>
+      <Blob tone={c} hat={<path d="M56 28 q-4 -12 9 -14 q-6 7 -1 14z" fill="#5B3A29" stroke="#3E2619" strokeWidth={2} strokeLinejoin="round" />} />
+      <g className="lc-float" style={{ animationDelay: "-.5s" }}>
+        {/* one outline for pill + tail, with the tail pointing at the speaker's head */}
+        <path d="M13 2 h12 a11 11 0 0 1 0 22 h-1 l8 8 l-14 -8 h-5 a11 11 0 0 1 0 -22z" fill="#fff" stroke={INK} strokeWidth={2.2} strokeLinejoin="round" />
+        <text x={19} y={17.5} textAnchor="middle" fontSize={12} fontWeight={900} fill={c.dark}>Hi!</text>
+      </g>
+    </>
+  ),
+  // Paint droplet wearing a beret, brush in hand.
+  Colors: (c) => (
+    <>
+      <Feet y={102} tone={c} />
+      <Body d="M60 18 C60 18 30 54 30 72 a30 30 0 0 0 60 0 C90 54 60 18 60 18z" tone={c}>
+        <Belly cx={60} cy={92} rx={18} ry={10} tone={c} />
+      </Body>
+      <Face x={60} y={70} s={0.9} />
+      <Arm x={33} y={80} side={-1} tone={c} />
+      <g className="bv-wave-r">
+        <Arm x={87} y={78} side={1} up still tone={c} />
+        <path d="M102 59 L112 36" stroke="#C98A4B" strokeWidth={4} strokeLinecap="round" />
+        <path d="M110 40 q4 -10 6 -12 q2 6 -2 13z" fill={SKY.main} stroke={SKY.dark} strokeWidth={1.8} />
+      </g>
+      <ellipse cx={56} cy={25} rx={19} ry={7} fill={RED.main} stroke={RED.dark} strokeWidth={2.8} transform="rotate(-14 56 25)" />
+      <path d="M54 17 l2 -6" stroke={RED.dark} strokeWidth={3} strokeLinecap="round" />
       <g className="lc-float" style={{ animationDelay: "-1.2s" }}>
-        <Body d={rr(50, 0, 28, 16, 8)} tone={GOLD} />
-        <text x={64} y={11.5} textAnchor="middle" fontSize={9} fontWeight={900} fill="#fff">abc</text>
+        <path d="M12 30 c0 0 -7 9 -7 13 a7 7 0 0 0 14 0 c0 -4 -7 -13 -7 -13z" fill={PINK.main} stroke={PINK.dark} strokeWidth={2} />
+        <path d="M18 64 c0 0 -5 7 -5 10 a5 5 0 0 0 10 0 c0 -3 -5 -10 -5 -10z" fill={GOLD.main} stroke={GOLD.dark} strokeWidth={2} />
       </g>
     </>
   ),
-  // Student (left) and teacher (right) greet each other; talk bobs sync with the scene's speech bubbles.
-  Greetings: (c, z) => (
+  // Circle buddy in a triangle party hat, holding a square block.
+  Shapes: (c) => (
     <>
-      <g className={z ? undefined : "lc-talk"}>
-        <Body d={rr(9, 54, 26, 22, 10)} tone={c} />
-        <rect x={13} y={54} width={4} height={20} rx={2} fill={GOLD.dark} opacity={0.7} />
-        <Body d="M22 30 a12 12 0 1 1 -0.01 0z" tone={SKIN} />
-        <Body d="M10 40 a12 12 0 0 1 24 0 q-5 -5 -12 -3 q-7 -2 -12 3z" tone={HAIR} />
-        <Face x={22} y={44} s={0.6} asleep={z} />
-        <g className={z ? undefined : "lc-wave"}>
-          <rect x={31} y={44} width={6} height={14} rx={3} fill={c.main} />
-          <circle cx={34} cy={43} r={4} fill={SKIN.main} />
-        </g>
+      <Feet y={100} tone={c} />
+      <Body d="M28 64 a32 32 0 1 0 64 0 a32 32 0 1 0 -64 0z" tone={c}>
+        <Belly cx={60} cy={86} rx={18} ry={9} tone={c} />
+      </Body>
+      <Face x={60} y={62} s={0.9} />
+      <path d="M45 38 L60 8 L75 38z" fill={GOLD.main} stroke={GOLD.dark} strokeWidth={3} strokeLinejoin="round" />
+      <Arm x={30} y={72} side={-1} tone={c} />
+      <g transform="rotate(-10 18 88)">
+        <rect x={6} y={78} width={20} height={20} rx={4} fill={PINK.main} stroke={PINK.dark} strokeWidth={2.6} />
       </g>
-      <g className={z ? undefined : "lc-talk"} style={{ animationDelay: "2.5s" }}>
-        <Body d={rr(44, 44, 30, 32, 11)} tone={SKY} />
-        <path d="M56 44 h6 l-1 4 2 12 -4 4 -4 -4 2 -12z" fill="#FF4B4B" />
-        <Body d="M59 18 a13 13 0 1 1 -0.01 0z" tone={SKIN} />
-        <Body d="M46 29 a13 13 0 0 1 26 0 q-2 -3 -13 -4 q-11 1 -13 4z" tone={HAIR} />
-        <Face x={59} y={33} s={0.65} asleep={z} />
-        <g fill="none" stroke={PUPIL} strokeWidth={1.4}>
-          <circle cx={53.8} cy={33} r={5} />
-          <circle cx={64.2} cy={33} r={5} />
-          <path d="M58.8 33 h0.4" />
-        </g>
-      </g>
+      <Arm x={90} y={70} side={1} up tone={c} />
     </>
   ),
-  // Dad and mom holding their kid's hands, built like Greetings: round heads resting on rounded bodies.
-  // One shared motion group, so the held hands never drift apart.
-  Family: (c, z) => (
+  // Calendar page with a red header and binder rings.
+  Calendar: (c) => (
     <>
-      {!z && (
-        <>
-          <Heart x={40} y={25} s={1.15} />
-          <Heart x={29} y={9} s={0.7} delay="-.7s" />
-          <Heart x={52} y={10} s={0.85} delay="-1.3s" />
-        </>
-      )}
-      <g className="lc-idle">
-        <Body d={rr(6, 42, 22, 34, 10)} tone={GOLD} />
-        <Body d="M17 18 a12 12 0 1 1 -0.01 0z" tone={SKIN} />
-        <Body d="M5 28 a12 12 0 0 1 24 0 q-5 -5 -12 -3 q-7 -2 -12 3z" tone={HAIR} />
-        <Face x={17} y={32} s={0.6} asleep={z} />
-
-        <Body d={rr(51, 26, 24, 30, 11)} tone={HAIR} />
-        <Body d={rr(52, 46, 22, 30, 10)} tone={PINK} />
-        <Body d="M63 22 a12 12 0 1 1 -0.01 0z" tone={SKIN} />
-        <Body d="M51 32 a12 12 0 0 1 24 0 q-8 -6 -14 -1 q-5 -2 -10 1z" tone={HAIR} />
-        <Face x={63} y={36} s={0.6} asleep={z} />
-
-        <Body d={rr(31, 60, 18, 16, 7)} tone={c} />
-        <Body d="M40 40 a10 10 0 1 1 -0.01 0z" tone={SKIN} />
-        <Body d="M30 48 a10 10 0 0 1 20 0 q-4 -4 -10 -2 q-6 -2 -10 2z M40 41 q2 -5 5 -4 q-3 1 -3 5z" tone={HAIR} />
-        <Face x={40} y={52} s={0.5} asleep={z} />
-
-        <path d="M26 53 Q29 62 33 68" fill="none" stroke={GOLD.main} strokeWidth={5} strokeLinecap="round" />
-        <path d="M54 57 Q51 63 47 68" fill="none" stroke={PINK.main} strokeWidth={5} strokeLinecap="round" />
-        <circle cx={34} cy={68} r={3.5} fill={SKIN.main} />
-        <circle cx={46} cy={68} r={3.5} fill={SKIN.main} />
+      <Feet y={100} tone={PAPER} />
+      <Body d={rr(26, 32, 68, 64, 14)} tone={PAPER}>
+        <rect x={0} y={0} width={120} height={50} fill={c.main} />
+        <rect x={0} y={46} width={120} height={4} fill={c.dark} opacity={0.4} />
+      </Body>
+      <rect x={40} y={22} width={8} height={18} rx={4} fill="#9CA3AF" stroke="#6B7280" strokeWidth={2} />
+      <rect x={72} y={22} width={8} height={18} rx={4} fill="#9CA3AF" stroke="#6B7280" strokeWidth={2} />
+      <Face x={60} y={70} s={0.85} />
+      <Arm x={28} y={74} side={-1} up tone={PAPER} />
+      <Arm x={92} y={74} side={1} tone={PAPER} />
+    </>
+  ),
+  // Rounded explorer (speech bubble without its tail): bucket hat and a magnifying glass.
+  "WH Questions": (c) => (
+    <>
+      <Feet y={92} x={60} tone={c} />
+      <Body d={rr(22, 30, 76, 58, 22)} tone={c}>
+        <Belly cx={58} cy={80} rx={20} ry={7} tone={c} />
+      </Body>
+      <Face x={60} y={58} s={0.9} />
+      <path d="M42 27 q18 -24 38 0z" fill="#F2C57C" stroke="#B7791F" strokeWidth={2.8} strokeLinejoin="round" />
+      <ellipse cx={61} cy={27} rx={27} ry={5} fill="#F2C57C" stroke="#B7791F" strokeWidth={2.8} />
+      <path d="M44 22 q17 -5 34 0" stroke={RED.main} strokeWidth={3} fill="none" />
+      <Arm x={24} y={66} side={-1} tone={c} />
+      <g className="bv-wave-r">
+        <Arm x={96} y={64} side={1} up still tone={c} />
+        <path d="M112 44 l8 -9" stroke="#8B5E34" strokeWidth={4} strokeLinecap="round" />
+        <circle cx={121} cy={30} r={8} fill="#E0F7FF" fillOpacity={0.7} stroke={INK} strokeWidth={2.6} />
+      </g>
+      <text className="lc-glyph" x={8} y={24} fontSize={22} fontWeight={900} fill={GOLD.main} stroke={GOLD.dark} strokeWidth={1}>?</text>
+    </>
+  ),
+  // Storybook with round glasses and an "abc" tag.
+  "Word Concepts": (c) => (
+    <>
+      <Feet y={100} x={62} tone={c} />
+      <rect x={36} y={30} width={56} height={64} rx={8} fill="#fff" stroke="#D4D4D8" strokeWidth={2.4} />
+      <Body d={rr(28, 26, 58, 70, 10)} tone={c}>
+        <rect x={28} y={26} width={9} height={70} fill={c.dark} opacity={0.35} />
+        <rect x={46} y={74} width={30} height={12} rx={6} fill={c.light} opacity={0.9} />
+      </Body>
+      <text x={61} y={83.5} textAnchor="middle" fontSize={9} fontWeight={900} fill={c.dark}>abc</text>
+      <Face x={60} y={52} s={0.85} />
+      <g fill="none" stroke={INK} strokeWidth={2.4}>
+        <circle cx={51.5} cy={52} r={9.5} />
+        <circle cx={68.5} cy={52} r={9.5} />
+        <path d="M59 50 q1.5 -2 3 0" />
+      </g>
+      <Arm x={30} y={70} side={-1} tone={c} />
+      <Arm x={88} y={68} side={1} up tone={c} />
+    </>
+  ),
+  // Dad, mom and kid standing on one ground line, holding hands (hands meet, bodies don't); hearts above.
+  Family: (c) => (
+    <>
+      <Heart x={60} y={50} s={1.1} delay="0s" />
+      <Heart x={47} y={40} s={0.7} delay="-.7s" />
+      <Heart x={73} y={38} s={0.85} delay="-1.3s" />
+      <g transform="translate(-8 50) scale(0.52)">
+        <Blob tone={c} wave="none" />
+      </g>
+      <g transform="translate(66 50) scale(0.52)">
+        <Blob
+          tone={PINK}
+          wave="none"
+          hat={<path d="M74 28 l14 -8 l0 16z M74 28 l-14 -8 l0 16z" fill={RED.main} stroke={RED.dark} strokeWidth={2.4} strokeLinejoin="round" />}
+        />
+      </g>
+      <g transform="translate(40 69) scale(0.34)">
+        <Blob tone={GOLD} wave="none" />
       </g>
     </>
   ),
 };
 
-const FALLBACK: Draw = (c, z) => (
-  <g className="lc-idle">
-    <Body d="M40 6 l9.5 19 21 3 -15 15 3.6 21 -19 -10 -19 10 3.6 -21 -15 -15 21 -3z" tone={c} />
-    <Face x={40} y={40} s={0.8} asleep={z} />
-  </g>
+const FALLBACK: Draw = (c) => (
+  <>
+    <Feet y={100} tone={c} />
+    <Body d="M60 14 l12 24 26 4 -19 18 4.5 26 -23.5 -12.5 -23.5 12.5 4.5 -26 -19 -18 26 -4z" tone={c} />
+    <Face x={60} y={58} s={0.8} />
+  </>
 );
 
 export function LessonCharacter({
@@ -263,14 +318,16 @@ export function LessonCharacter({
   asleep?: boolean;
   className?: string;
 }) {
-  const draw = CHARACTERS[title] ?? FALLBACK;
+  const draw = BUDDIES[title] ?? FALLBACK;
   return (
-    <svg viewBox="0 0 80 80" className={className} aria-hidden="true" overflow="visible" fontFamily="Nunito, sans-serif">
-      <g className={asleep ? "lc-asleep" : "lc-char"}>{draw(tone(color), asleep)}</g>
+    <svg viewBox="0 0 120 120" className={className} aria-hidden="true" overflow="visible" fontFamily="Nunito, sans-serif">
+      <g className={asleep ? "lc-asleep" : "lc-char"}>
+        <g className="lc-idle">{draw(PALETTE[color])}</g>
+      </g>
       {asleep && (
         <g fill="#AFAFAF" fontWeight={900}>
-          <text className="lc-z" x={66} y={18} fontSize={12}>z</text>
-          <text className="lc-z" x={72} y={8} fontSize={9} style={{ animationDelay: "-1s" }}>z</text>
+          <text className="lc-z" x={98} y={26} fontSize={18}>z</text>
+          <text className="lc-z" x={108} y={12} fontSize={13} style={{ animationDelay: "-1s" }}>z</text>
         </g>
       )}
     </svg>

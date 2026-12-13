@@ -8,6 +8,13 @@
 .group:hover .lc-eyes, .group:hover .lc-smile, .group:focus-visible .lc-eyes { opacity: 0 }
 .group:hover .lc-happy, .group:hover .lc-open, .group:focus-visible .lc-happy { opacity: 1 }
 .lc-asleep { filter: grayscale(1) opacity(.7) }
+.lc-shut, .lc-asleep .lc-eyes, .lc-asleep .lc-happy { opacity: 0 !important }
+.lc-asleep .lc-shut { opacity: 1 !important }
+.lc-asleep * { animation-play-state: paused !important }
+/* Raised arms wave from the shoulder. */
+.bv-wave-r, .bv-wave-l { transform-box: fill-box }
+.bv-wave-r { transform-origin: 0% 100% }
+.bv-wave-l { transform-origin: 100% 100% }
 
 /* ── Card ───────────────────────────────────────────────── */
 .lc-card { transform-style: preserve-3d }
@@ -29,6 +36,8 @@
 @keyframes lc-wave { 0%,60%,100% { transform: rotate(0) } 10%,30% { transform: rotate(-12deg) } 20%,40% { transform: rotate(10deg) } }
 @keyframes lc-tilt { 0%,40%,100% { transform: rotate(0) } 50%,80% { transform: rotate(-8deg) } }
 @keyframes lc-hop { 0%,100% { transform: translateY(0) scale(1,1) } 20% { transform: translateY(0) scale(1.12,.88) } 50% { transform: translateY(-12px) scale(.94,1.06) } 75% { transform: translateY(0) scale(1.06,.94) } }
+@keyframes bv-wave-r { 0%,55%,100% { transform: rotate(0) } 10%,30% { transform: rotate(14deg) } 20%,40% { transform: rotate(-8deg) } }
+@keyframes bv-wave-l { 0%,55%,100% { transform: rotate(0) } 10%,30% { transform: rotate(-14deg) } 20%,40% { transform: rotate(8deg) } }
 @keyframes lc-z { 0% { transform: translate(0,0); opacity: 0 } 30% { opacity: 1 } 100% { transform: translate(6px,-12px); opacity: 0 } }
 @keyframes lc-talk { 0%,50%,100% { transform: translateY(0) } 10%,30% { transform: translateY(-2px) } 20%,40% { transform: translateY(0) } }
 
@@ -62,6 +71,8 @@
   .lc-wave { animation: lc-wave 2.6s ease-in-out infinite }
   .lc-tilt { animation: lc-tilt 4s ease-in-out infinite }
   .lc-z { animation: lc-z 2s ease-out infinite }
+  .bv-wave-r { animation: bv-wave-r 2.6s ease-in-out infinite }
+  .bv-wave-l { animation: bv-wave-l 2.6s ease-in-out infinite .4s }
   .lc-talk { animation: lc-talk 5s ease-in-out infinite }
   .group:hover .lc-char { animation: lc-hop .7s ease-in-out infinite }
 
