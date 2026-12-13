@@ -131,34 +131,9 @@ export function HowCard({ prompt, fill = false }: Pick<CardProps, "prompt"> & { 
           )}
         />
       </div>
+      {/* A GIF reference plays on its own, so Again / Slow only apply to videos. */}
       {prompt.referenceVideoUrl && !/\.gif(?:[?#]|$)/i.test(prompt.referenceImageUrl ?? "") && (
-        <div className={cn("mt-3 flex shrink-0 gap-2 px-1", fill && "max-md:mt-2")}>
-          <button type="button" onClick={again} className={cn(control, "border-[#CECECE] bg-white text-[#064E3B]")}>
-            <RotateCcw aria-hidden="true" className="size-6" /> Again
-          </button>
-          <button
-            type="button"
-            aria-pressed={slow}
-            onClick={toggleSlow}
-            className={cn(control, slow ? "border-[#B45309] bg-[#FBBF24] text-[#3C3C3C]" : "border-[#CECECE] bg-white text-[#064E3B]")}
-          >
-            <Snail aria-hidden="true" className="size-6" /> {slow ? "Slow: on" : "Slow"}
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-function TryCard({ prompt, title, onCorrect }: CardProps) {
-  return (
-    <div className="relative rounded-3xl border-4 border-[#E11D48] bg-white p-2 shadow-[0_6px_0_#0000001a] sm:p-3">
-      {prompt.referenceImageUrl && (
-        // Bottom corner: the top-right corner holds the camera's STOP button.
-        <figure className="absolute -bottom-5 right-3 z-10 w-20 -rotate-6 rounded-xl bg-white p-1 pb-1.5 text-center shadow-[0_4px_10px_#0000002a] sm:w-24">
-          <ReferenceMedia imageUrl={prompt.referenceImageUrl} label={prompt.label} className="aspect-square rounded-lg" />
-          <figcaption className="mt-0.5 text-xs font-black text-[#E11D48] uppercase">Copy this</figcaption>
-        </figure>
+        <VideoButtons controls={controls} textClass="text-[#064E3B]" compact={fill} className={cn("mt-3 px-1", fill && "max-md:mt-2")} />
       )}
     </div>
   );

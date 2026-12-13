@@ -151,8 +151,6 @@ export default function PracticeCamera({category,targetLabel,onCorrect,onWrong,o
 
           {category && <CategoryRecognition key={category} category={category} targetLabel={targetLabel} video={videoRef} active={isLive} onCorrect={recognized} onWrong={incorrect} onStatus={setRecognitionStatus} retry={recognitionRetry} settings={settings} onHold={setHold} />}
 
-          {result && <CameraFeedback key={result} isCorrect={result === 'correct'} />}
-
           {holdShown && (
             <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-col items-center gap-2">
               <div aria-hidden="true" className="h-2.5 w-full max-w-xs overflow-hidden rounded-full bg-background/80">
