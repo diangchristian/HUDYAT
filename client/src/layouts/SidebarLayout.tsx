@@ -1,4 +1,4 @@
-import { useState, type KeyboardEvent, type ReactNode } from "react";
+import { useState, type KeyboardEvent } from "react";
 import { Outlet, NavLink, useNavigate } from "react-router";
 
 import { useLogout } from "@/hooks/use-logout";
@@ -17,7 +17,6 @@ type SidebarLayoutProps = {
   settingsPath: string;
   /** Where to land after logging out (each role has its own login). */
   loginPath: string;
-  avatar: ReactNode;
   subtitle: string;
 };
 
@@ -25,7 +24,6 @@ export default function SidebarLayout({
   navItems,
   settingsPath,
   loginPath,
-  avatar,
   subtitle,
 }: SidebarLayoutProps) {
   const navigate = useNavigate();
@@ -69,7 +67,8 @@ export default function SidebarLayout({
 
       <aside className="student-nav-sidebar hidden overflow-y-auto border-r-2 lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col">
         <div className="student-nav-brand flex items-center gap-3 border-b px-6 py-6">
-          <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[#F5C04A] text-2xl">{avatar}</div>
+          {/* The app's logo, not the child's avatar: the Home greeting is where the avatar shows. */}
+          <img src="/hudyat-icon.svg" alt="" className="size-12 shrink-0" />
           <div>
             <h1 className="font-body text-2xl font-bold">Hudyat</h1>
             <p className="text-xs text-gray-500">{subtitle}</p>
